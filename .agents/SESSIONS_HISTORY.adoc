@@ -38,3 +38,5 @@ enregistre `verifyChannel` depuis toutes les conventions). `CHANNEL OK` à la
 racine ; le sous-build n'applique encore aucune convention (tâche absente).
 Aucune CI, aucun test, aucune publication. `CP-1`/`CP-1d` reportés en session
 010. Rapport `.agents/sessions/009-gbl-014-5-channel-conditional-settings.adoc`.
+
+[2026-11-30] Session 010 — canal dual + container-provision 0.0.1. Ajout nmcp + publishing + sources/javadoc ; publication container-provision-plugin 0.0.1 (Central + Portal) ; defaut central ; conventions 0.0.20.
