@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — container-provision-gradle — Session 009 (close) — GBL-014-5 / GBL-014-4
-:session: 009
+:session: 010
 :date: 2026-11-15
 :etat: TERMINÉE
 :epic_actif: GBL-014 (canal dual) — rollout settings + shim
@@ -38,3 +38,6 @@ Reprise du worker de traduction (`provisionColabTranslation`).
 - Baby-step TDD : RED → GREEN → REFACTOR (unit → functional → cucumber)
 - English only : code, Gherkin, commentaires
 - Local = Build, Tests = CI ; zéro secret commité
+
+== Canal dual (2026-11-30, S-010)
+Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut de resolution `central`. Detail : `.agents/sessions/010-canal-dual-*.adoc`.
