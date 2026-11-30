@@ -103,3 +103,7 @@ ajouté aux `repositories` du projet, plateforme N0 JitPack
 `com.github.cccp-education.container-provision-gradle:container-provision-plugin:0.0.1`.
 Aucune CI déclenchée. `CP-1`/`CP-1d` reportés en session 009. Rapport
 `.agents/sessions/008-cnv-17-jitpack-channel.adoc`.
+
+== Session 010 (2026-11-30) — canal dual (Central + Portal)
+
+Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut `central`. Rapports : `.agents/sessions/`.

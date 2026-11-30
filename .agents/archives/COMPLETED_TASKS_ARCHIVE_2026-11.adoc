@@ -10,3 +10,5 @@
   Sous-build : aucune convention appliquée → `verifyChannel` absente.
 * Aucun code Kotlin, aucun test, aucune publication.
 * Rapport `.agents/sessions/009-gbl-014-5-channel-conditional-settings.adoc`.
+
+[2026-11-30] Session 010 — canal dual (Central + Portal), JitPack desactive, defaut `central` ; publication Central/Portal, migration central, conventions 0.0.20, BOM 0.0.140.

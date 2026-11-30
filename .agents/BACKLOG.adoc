@@ -1,104 +1,105 @@
-= BACKLOG — container-provision-gradle
+= BACKLOG â container-provision-gradle
 
 == EPIC CP-0 : Bootstrap gouvernance + structure projet (P0)
 
-*Statut* : ✅ TERMINÉ (Session 000)
+*Statut* : â TERMINÃ (Session 000)
 
-- [x] Créer settings.gradle.kts + build.gradle.kts
-- [x] Créer ContainerProvisionPlugin.kt + ColabTranslationTask (Playwright Java)
-- [x] Créer ContainerProvisionExtension.kt (DSL : colabNotebookUrl, targetLangs, siteRepoUrl, chromeUserDataDir)
-- [x] Dépendance Playwright Java (com.microsoft.playwright:playwright:1.51.0) — pas de Node.js
-- [x] Créer colab/start-ollama-tunnel.ipynb (notebook autonome)
-- [x] Créer .agents/ (AGENT, INDEX, BACKLOG, PROMPT_REPRISE)
+- [x] CrÃ©er settings.gradle.kts + build.gradle.kts
+- [x] CrÃ©er ContainerProvisionPlugin.kt + ColabTranslationTask (Playwright Java)
+- [x] CrÃ©er ContainerProvisionExtension.kt (DSL : colabNotebookUrl, targetLangs, siteRepoUrl, chromeUserDataDir)
+- [x] DÃ©pendance Playwright Java (com.microsoft.playwright:playwright:1.51.0) â pas de Node.js
+- [x] CrÃ©er colab/start-ollama-tunnel.ipynb (notebook autonome)
+- [x] CrÃ©er .agents/ (AGENT, INDEX, BACKLOG, PROMPT_REPRISE)
 - [x] Enregistrer container-provision-gradle dans AGENTS.adoc racine
 - [x] Nettoyer historique ALGER (dashboard-gradle)
 
 == EPIC CP-1 : Colab notebook translation worker (P0)
 
-*Statut* : 🔄 EN COURS (Session 006 — rotation locale validée, Colab abandonné)
+*Statut* : ð EN COURS (Session 006 â rotation locale validÃ©e, Colab abandonnÃ©)
 
 - [x] Notebook `start-ollama-tunnel.ipynb` autonome (Ollama + Gradle bakery)
-- [x] Install Ollama directe (curl | sh) — Docker abandonné (nested overlayfs)
-- [x] Cache Google Drive (modèle, Gradle 9.6.1, .m2, GRADLE_USER_HOME)
+- [x] Install Ollama directe (curl | sh) â Docker abandonnÃ© (nested overlayfs)
+- [x] Cache Google Drive (modÃ¨le, Gradle 9.6.1, .m2, GRADLE_USER_HOME)
 - [x] Secrets Colab (REPO_OFFICE, site_name, github-api-key-cheroliv)
-- [x] Repo correct : `cheroliv/office.git` → `sites/cheroliv.com/jbake/content/`
+- [x] Repo correct : `cheroliv/office.git` â `sites/cheroliv.com/jbake/content/`
 - [x] JDK 25 Temurin
 - [x] Git clone + push avec token auth
-- [x] *BLOCAGE RÉSOLU* : Conflit `org.jetbrains:annotations` résolu via BOM 0.0.5
-- [x] Magic commands Jupyter corrigées (S006 — subprocess.run)
-- [x] *ROTATION LLM* : api-key-pool intégré dans bakery-plugin (S006 — PooledOllamaLlmService)
+- [x] *BLOCAGE RÃSOLU* : Conflit `org.jetbrains:annotations` rÃ©solu via BOM 0.0.5
+- [x] Magic commands Jupyter corrigÃ©es (S006 â subprocess.run)
+- [x] *ROTATION LLM* : api-key-pool intÃ©grÃ© dans bakery-plugin (S006 â PooledOllamaLlmService)
 - [x] *VALIDATION* : 13/13 fichiers traduits, 0 erreurs, gemma4:31b-cloud sur 11437-11465
-- [ ] *RESTE* : Corriger bug parser AsciiDoc (rendu cassé — titre vide, contenu aplati)
-- [ ] Lancer traduction complète 635 fichiers
+- [ ] *RESTE* : Corriger bug parser AsciiDoc (rendu cassÃ© â titre vide, contenu aplati)
+- [ ] Lancer traduction complÃ¨te 635 fichiers
 - [ ] Copier content-i18n/en/ vers office/sites/cheroliv.com/ + commit + push
 - [ ] Publication bakery-plugin 0.0.4 (avec api-key-pool) sur Maven Central
 - [ ] Ajouter d'autres langues cibles (es, ar, etc.)
 
 == EPIC CP-2 : Tests Playwright + gestion auth Google (P0)
 
-*Statut* : ✅ TERMINÉ (Session 005)
+*Statut* : â TERMINÃ (Session 005)
 
 - [x] Contournement blocage Google anti-automation : Chromium snap en subprocess + connectOverCDP
-- [x] Flags anti-détection (--disable-blink-features=AutomationControlled, --no-first-run)
-- [x] Profil Chromium snap Profile 2 (authentifié Google) via --user-data-dir + --profile-directory
+- [x] Flags anti-dÃ©tection (--disable-blink-features=AutomationControlled, --no-first-run)
+- [x] Profil Chromium snap Profile 2 (authentifiÃ© Google) via --user-data-dir + --profile-directory
 - [x] Raccourci clavier Ctrl+F9 pour "Run all" (bypass shadow DOM Polymer de Colab)
-- [x] Polling git pour détection completion (remplace polling DOM fragile)
-- [x] Architecture plugin indépendant respectée (settings.gradle.kts autonome, publishToMavenLocal)
+- [x] Polling git pour dÃ©tection completion (remplace polling DOM fragile)
+- [x] Architecture plugin indÃ©pendant respectÃ©e (settings.gradle.kts autonome, publishToMavenLocal)
 
 == EPIC CP-3 : Pool de ports 3 instances Ollama (P1)
 
-*Statut* : À FAIRE
+*Statut* : Ã FAIRE
 
 - [ ] Port pool (11437-11465)
-- [ ] 3 workers parallèles dans le notebook Colab
-- [ ] Répartition des langues entre workers
+- [ ] 3 workers parallÃ¨les dans le notebook Colab
+- [ ] RÃ©partition des langues entre workers
 
-== EPIC CP-4 : Intégration bakery i18n (P1)
+== EPIC CP-4 : IntÃ©gration bakery i18n (P1)
 
-*Statut* : À FAIRE
+*Statut* : Ã FAIRE
 
-- [ ] Créer un consumer script Gradle qui enchaîne provisionColabTranslation → attend URL → lance migrateContentI18n
+- [ ] CrÃ©er un consumer script Gradle qui enchaÃ®ne provisionColabTranslation â attend URL â lance migrateContentI18n
 - [ ] Wire dans runner-gradle (N4)
 
-== EPIC CP-5 : Tests d'intégration CI (P1)
+== EPIC CP-5 : Tests d'intÃ©gration CI (P1)
 
-*Statut* : À FAIRE
+*Statut* : Ã FAIRE
 
 - [x] *Ajout Session 005* : Workflow GitHub Actions pour valider notebook Colab en CI
-  - Modèle CI léger : `qwen3:0.6b` (~400 MB, inférence locale runner gratuit)
-  - Ports CI dédiés : 11466-11467 (hors plage rotation 11437-11465, hors protégés 11434-11436)
+  - ModÃ¨le CI lÃ©ger : `qwen3:0.6b` (~400 MB, infÃ©rence locale runner gratuit)
+  - Ports CI dÃ©diÃ©s : 11466-11467 (hors plage rotation 11437-11465, hors protÃ©gÃ©s 11434-11436)
   - Env vars : `OLLAMA_TEST_PORT=11466`, `OLLAMA_TEST_MODEL=qwen3:0.6b`
-  - Smoke test : notebook s'exécute sans crash (pas traduction réelle — qwen3:0.6b = test only)
+  - Smoke test : notebook s'exÃ©cute sans crash (pas traduction rÃ©elle â qwen3:0.6b = test only)
   - `assumeTrue(isOllamaReady(port))` pour skip hors CI
   - *Note* : vraie traduction i18n = Colab GPU T4 + translategemma:4b, pas CI
 
 == EPIC CP-6 : Publication Maven Central (P2)
 
-*Statut* : À FAIRE
+*Statut* : Ã FAIRE
 
 '''
-== Historique — Session 008 — CNV-17 (JitPack canal unique)
+== Historique â Session 008 â CNV-17 (JitPack canal unique)
 
-* Décision pilote : JitPack = **canal unique** des artefacts publics. Maven
-  Central (nmcp) et le Gradle Plugin Portal ne sont plus publiés pour
+* DÃ©cision pilote : JitPack = **canal unique** des artefacts publics. Maven
+  Central (nmcp) et le Gradle Plugin Portal ne sont plus publiÃ©s pour
   `foundry/public/**` ; `foundry/private/**` et `office/**` exclus.
 * `container-provision-plugin 0.0.1` est servi en
   `com.github.cccp-education.container-provision-gradle:container-provision-plugin:0.0.1`.
-* Shim `conventions-plugin:0.0.17`, JitPack ajouté aux `repositories` du projet,
+* Shim `conventions-plugin:0.0.17`, JitPack ajoutÃ© aux `repositories` du projet,
   plateforme N0 `workspace-bom:0.0.136`.
-* `CP-6` (« Publication Maven Central ») change de canal : JitPack, pas Central.
-* `CP-1`/`CP-1d` restent ouverts ; reportés en session 009.
+* `CP-6` (Â« Publication Maven Central Â») change de canal : JitPack, pas Central.
+* `CP-1`/`CP-1d` restent ouverts ; reportÃ©s en session 009.
 * Rapport : `.agents/sessions/008-cnv-17-jitpack-channel.adoc`
 
-== Historique — Session 009 — GBL-014-5 / GBL-014-4 (canal dual)
+== Historique â Session 009 â GBL-014-5 / GBL-014-4 (canal dual)
 
 * `settings.gradle.kts` (racine + sous-build) conditionnels `-Pchannel`
-  (défaut `jitpack` ; JitPack repo + shim seulement en `jitpack`).
-* Shim conventions `0.0.18` → `0.0.19` → `0.0.20` (tag qui enregistre
+  (dÃ©faut `jitpack` ; JitPack repo + shim seulement en `jitpack`).
+* Shim conventions `0.0.18` â `0.0.19` â `0.0.20` (tag qui enregistre
   `verifyChannel` depuis toutes les conventions).
-* `CHANNEL OK` à la racine ; sous-build sans convention → `verifyChannel`
+* `CHANNEL OK` Ã  la racine ; sous-build sans convention â `verifyChannel`
   absente.
 * Aucun code Kotlin, aucun test, aucune publication.
-* `CP-1`/`CP-1d` reportés en session 010.
+* `CP-1`/`CP-1d` reportÃ©s en session 010.
 * Rapport : `.agents/sessions/009-gbl-014-5-channel-conditional-settings.adoc`
 
+**OK 2026-11-30 (canal dual)** - Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut central ; migration central + conventions 0.0.20 + BOM 0.0.140.

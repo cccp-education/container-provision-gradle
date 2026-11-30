@@ -11,3 +11,7 @@
 
 Aucun test implémenté en session 000 (bootstrap gouvernance + code initial).
 Les tests seront écrits en session 001 (CP-2).
+
+== Session 010 (2026-11-30) — canal dual
+
+Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.
