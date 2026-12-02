@@ -1,8 +1,7 @@
 plugins {
-    `java-library`
-    `java-gradle-plugin`
-    `maven-publish`
-    kotlin("jvm") version "2.4.10"
+    id("education.cccp.build.gradle-plugin") version "0.0.24"
+    id("education.cccp.build.publishing") version "0.0.24"
+    id("education.cccp.build.lint") version "0.0.24"
 }
 
 group = "education.cccp"
@@ -12,19 +11,6 @@ version = "0.0.1"
 // `dependencyManagement` (not a valid platform) so the platform coordinate is
 // channel-projected (same pattern as bakery-gradle).
 val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"
-
-kotlin.jvmToolchain(21)
-
-java {
-    withSourcesJar()
-    withJavadocJar()
-}
-
-repositories {
-    mavenLocal()
-    mavenCentral()
-    maven("https://jitpack.io")
-}
 
 dependencies {
     if (centralChannel) {
@@ -44,48 +30,12 @@ gradlePlugin {
             description = "Provisions Colab Ollama runtimes for cross-borough LLM tasks via Playwright"
         }
     }
+    website.set("https://github.com/cccp-education/container-provision-gradle")
+    vcsUrl.set("https://github.com/cccp-education/container-provision-gradle.git")
 }
 
-publishing {
-    publications {
-        withType<MavenPublication> {
-            pom {
-                name.set("Container Provision Plugin")
-                description.set("Provisions Colab Ollama runtimes for cross-borough LLM tasks via Playwright")
-                url.set("https://github.com/cccp-education/container-provision-gradle")
-                licenses {
-                    license {
-                        name.set("Apache-2.0")
-                        url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
-                    }
-                }
-                developers {
-                    developer {
-                        id.set("cccp-education")
-                        name.set("CCCP Education")
-                        email.set("cccp.education@gmail.com")
-                    }
-                }
-                scm {
-                    connection.set("https://github.com/cccp-education/container-provision-gradle.git")
-                    developerConnection.set("https://github.com/cccp-education/container-provision-gradle.git")
-                    url.set("https://github.com/cccp-education/container-provision-gradle")
-                }
-            }
-        }
-    }
-    repositories {
-        mavenCentral()
-    }
-}
-
-val jitpackBuild = providers.environmentVariable("JITPACK").orNull == "true"
-val isPublishing = System.getenv("CCCP_PUBLISH") == "true"
-val isCi = System.getenv("CI") == "true"
-if (!jitpackBuild && (isPublishing || !isCi) && !version.toString().endsWith("-SNAPSHOT")) {
-    apply(plugin = "signing")
-    configure<SigningExtension> {
-        useGpgCmd()
-        sign(publishing.publications)
-    }
+publishingConventions {
+    pomName = "Container Provision Plugin"
+    pomDescription = "Provisions Colab Ollama runtimes for cross-borough LLM tasks via Playwright"
+    developerEmail = "cccp.education@gmail.com"
 }
