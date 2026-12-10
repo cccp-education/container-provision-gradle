@@ -224,7 +224,7 @@ abstract class ColabTranslationTask : DefaultTask() {
             if (currentSha != null && currentSha != initialSha) {
                 logger.lifecycle("[$elapsed s] Git HEAD changed: $initialSha → $currentSha")
                 logger.lifecycle("Translation committed to $repoUrl")
-                logger.lifecycle("Pull in office/ to verify content-i18n/: git pull && ls office/sites/cheroliv.com/content-i18n/")
+                logger.lifecycle("Pull in office/ to verify content-i18n/: git pull && ls office/sites/<site>/content-i18n/")
                 return
             }
             logger.lifecycle("[$elapsed s] Waiting for Colab to push (HEAD still $currentSha)...")
