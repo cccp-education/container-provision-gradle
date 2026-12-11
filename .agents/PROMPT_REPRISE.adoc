@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — container-provision-gradle — Session 009 (close) — GBL-014-5 / GBL-014-4
-:session: 010
-:date: 2026-11-15
-:etat: TERMINÉE
+:session: 012
+:date: 2026-12-11
+:etat: ✅ S-012 — Plugin Portal (container-provision publié sous education.cccp)
 :epic_actif: GBL-014 (canal dual) — rollout settings + shim
 :epic_suivant: CP-1 / CP-1d (worker de traduction Colab) — session 010
 
@@ -45,3 +45,8 @@ Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementa
 == Session 011 — Adoption convention (clôture)
 
 Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `container-provision-gradle/.agents/sessions/011-conventions-adoption.adoc`.
+
+== Session 012 — Plugin Portal
+
+* `com.gradle.plugin-publish` + `tags` ajoutés ; `publishPlugins` BUILD SUCCESSFUL.
+* Sonatype (Central) inchangé et actif. Rapport `.agents/sessions/012-plugin-portal-publish.adoc`.

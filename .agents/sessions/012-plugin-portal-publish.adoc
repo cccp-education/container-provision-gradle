@@ -1,0 +1,21 @@
+= Session 012 — container-provision — Gradle Plugin Portal
+
+:date: 2026-12-11
+:statut: ✅ CLÔTURÉE
+
+== Objet
+
+Publier `education.cccp.container-provision` sur le **Gradle Plugin Portal**,
+sous le compte `cccp.education` (namespace `education.cccp`).
+
+== Livré
+
+* `container-provision-plugin/build.gradle.kts` : ajout
+  `id("com.gradle.plugin-publish") version "2.2.1"` + `tags` (sans tag interdit
+  `gradle`/`plugin`).
+* `publishPlugins` **BUILD SUCCESSFUL** (publié sur le Portal).
+
+== Note
+
+Maven Central (Sonatype) **inchangé** et reste le canal actif. Aucune
+configuration Sonatype modifiée.
