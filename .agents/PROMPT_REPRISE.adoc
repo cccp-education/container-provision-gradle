@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — container-provision-gradle — Session 009 (close) — GBL-014-5 / GBL-014-4
-:session: 012
+:session: 13
 :date: 2026-12-11
 :etat: Kotlin 2.5.0 aligné. ✅ S-012 — Plugin Portal (container-provision publié sous education.cccp)
 :epic_actif: GBL-014 (canal dual) — rollout settings + shim
