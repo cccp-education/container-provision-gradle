@@ -2,6 +2,7 @@ plugins {
     id("education.cccp.build.gradle-plugin") version "0.0.26"
     id("education.cccp.build.publishing") version "0.0.26"
     id("education.cccp.build.lint") version "0.0.26"
+    id("com.gradle.plugin-publish") version "2.2.1"
 }
 
 group = "education.cccp"
@@ -28,6 +29,7 @@ gradlePlugin {
             implementationClass = "container.provision.ContainerProvisionPlugin"
             displayName = "Container Provision Plugin"
             description = "Provisions Colab Ollama runtimes for cross-borough LLM tasks via Playwright"
+            tags.set(listOf("llm", "ollama", "provisioning", "playwright", "colab"))
         }
     }
     website.set("https://github.com/cccp-education/container-provision-gradle")
