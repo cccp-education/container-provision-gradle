@@ -1,7 +1,7 @@
 plugins {
-    id("education.cccp.build.gradle-plugin") version "0.0.31"
-    id("education.cccp.build.publishing") version "0.0.31"
-    id("education.cccp.build.lint") version "0.0.31"
+    id("education.cccp.build.gradle-plugin") version "0.0.32"
+    id("education.cccp.build.publishing") version "0.0.32"
+    id("education.cccp.build.lint") version "0.0.32"
     id("com.gradle.plugin-publish") version "2.2.1"
 }
 
