@@ -1,5 +1,5 @@
-= Session 006 — Issue #5 : frontière kotlin-stdlib
-:session: 6
+= Session 013 — Issue #5 : frontière kotlin-stdlib
+:session: 13
 :borough: KINSHASA — container-provision-gradle
 :date: 2026-12-18
 :commit: b8c7e4e
