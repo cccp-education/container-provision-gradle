@@ -9,6 +9,8 @@
 | 004 | 2026-06-30 | dev + debug | Playwright + Colab i18n cheroliv.com — 3 bugs notebook corrigés, Playwright launchPersistentContext | 6/10
 | 005 | 2026-07-01 | dev + arch | Contournement blocage Google (Chromium subprocess + CDP + Ctrl+F9) + architecture plugin indépendant + polling git | 7/10
 | 006 | 2026-07-14 | dev + arch | Rotation LLM api-key-pool + abandon Colab/Playwright — bakery-plugin intégré (BOM 0.0.8), PooledOllamaLlmService, 13/13 traduits 0 erreurs | 7/10
+| 013 | 2026-12-18 | release / build | Issue #5 : `kotlin-stdlib`/BOM jamais publiés (compileOnly + exclusions), garde `PublishedKotlinStdBoundaryTest` ; mini-adoption catalogue + `sources.yml`, version dérivée ; `0.0.2` publié Central + Portal (train 0.0.250) | 8/10 |
+| 014 | 2026-12-18 | CI | CP-5 : workflow manuel (`scope=all\|unit`) + smoke Ollama `qwen3:0.6b` (11466) ; `ktlintFormat` + `@DisableCachingByDefault` ; CI `50282325477` verte | 8/10 |
 |===
 
 == Session 007 — JitPack mirror (CNV-16) — 2026-11-09
