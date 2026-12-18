@@ -6,7 +6,9 @@ plugins {
 }
 
 group = "education.cccp"
-version = "0.0.1"
+// MEM-CAT-ROLLOUT — self version derived from the published workspace catalog.
+// A release may still pass -Pversion explicitly (JitPack tag-derived build).
+version = providers.gradleProperty("version").orElse(ws.versions.container.provision.plugin).get()
 
 // GBL-014 — the Central BOM is a real platform; the JitPack BOM POM loses
 // `dependencyManagement` (not a valid platform) so the platform coordinate is
@@ -17,11 +19,11 @@ dependencies {
     // Issue #5 — build-time only: publishing the platform pushed its
     // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
     if (centralChannel) {
-        compileOnly(platform("education.cccp:workspace-bom:0.0.249"))
-        testImplementation(platform("education.cccp:workspace-bom:0.0.249"))
+        compileOnly(platform("education.cccp:workspace-bom:0.0.250"))
+        testImplementation(platform("education.cccp:workspace-bom:0.0.250"))
     } else {
-        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.249"))
-        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.249"))
+        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.250"))
+        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.250"))
     }
     // Issue #5 — the BOM is build-time only, so the dependency is pinned explicitly.
     implementation("com.microsoft.playwright:playwright:1.52.0")

@@ -1,6 +1,6 @@
 plugins {
     id("education.cccp.build.cucumber") version "0.0.32"
-    id("education.cccp.container-provision") version "0.0.1"
+    id("education.cccp.container-provision") version "0.0.2"
 }
 
 repositories {
