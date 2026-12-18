@@ -1,10 +1,11 @@
 = INDEX — container-provision-gradle
 
-_Derniere mise a jour : 2026-11-15 — Session 009 — GBL-014-5 : settings conditionnels `-Pchannel` (défaut `jitpack`) + shim conventions `0.0.20` (GBL-014 US-5)_
+_Derniere mise a jour : 2026-12-18 — Session 007 — **CP-5 ✅** : workflow CI manuel (`scope=all|unit`) + smoke runtime Ollama `qwen3:0.6b` (port 11466) ; assainissement `ktlint` + `validatePlugins` (`@DisableCachingByDefault`). Version servie **0.0.2** (Central + Portal, S-437). Rapport `.agents/sessions/007-cp5-ci-workflow.adoc`.
+_Derniere mise a jour (antérieure) : 2026-11-15 — Session 009 — GBL-014-5 : settings conditionnels `-Pchannel` (défaut `jitpack`) + shim conventions `0.0.20` (GBL-014 US-5)_
 _Dernière mise à jour : 2026-11-13_
 _Session en cours : aucune_
 _Session terminée : 009 — GBL-014-5 / GBL-014-4 : settings conditionnels au canal, shim `conventions-plugin:0.0.20`, `CHANNEL OK` racine_
-_Sessions terminées : 10 (000→009)_
+_Sessions terminées : 8 (000→007)_
 
 == Roadmap
 
@@ -19,8 +20,8 @@ _Sessions terminées : 10 (000→009)_
 | CP-2 | Tests Playwright + gestion auth Google | ✅ TERMINÉ (S005) | P0
 | CP-3 | Pool de ports 3 instances Ollama (parallélisation) | À FAIRE | P1
 | CP-4 | Intégration bakery i18n (consommateur colab-worker) | À FAIRE | P1
-| CP-5 | Tests d'intégration CI — workflow GitHub Actions + qwen3:0.6b + ports 11466-11467 | À FAIRE (backlog détaillé S005) | P1
-| CP-6 | Publication Maven Central | À FAIRE | P2
+| CP-5 | Tests d'intégration CI — workflow GitHub Actions + qwen3:0.6b + ports 11466-11467 | ✅ TERMINÉ (S007) | P1
+| CP-6 | Publication Maven Central | ✅ TERMINÉ (0.0.2, S-437) | P2
 |===
 
 == Structure du projet
@@ -54,6 +55,7 @@ container-provision-gradle/
 | 004 | 2026-06-30 | dev + debug | Playwright + Colab i18n cheroliv.com — 3 bugs notebook corrigés, launchPersistentContext | 6/10
 | 005 | 2026-07-01 | dev + arch | Contournement blocage Google (Chromium subprocess + CDP + Ctrl+F9) + architecture plugin indépendant + polling git | 7/10
 | 006 | 2026-07-14 | dev + arch | Rotation LLM api-key-pool + abandon Colab/Playwright — bakery-plugin intégré, 13/13 traduits | 7/10
+| 007 | 2026-12-18 | CI + release | CP-5 : workflow manuel (`scope=all\|unit`) + smoke Ollama `qwen3:0.6b` (11466) ; ktlint/validatePlugins verts ; 0.0.2 publié (S-437) | 8/10
 |===
 
 == Fichiers

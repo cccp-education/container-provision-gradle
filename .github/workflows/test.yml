@@ -1,0 +1,99 @@
+name: Test
+
+on:
+  # CI governance (S-430): validation is MANUAL, never a side effect of a commit.
+  #   gh workflow run test.yml --repo cccp-education/container-provision-gradle
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Why this validation run (visible in the run)"
+        required: false
+        default: "manual validation"
+      scope:
+        description: "all = lint + validatePlugins + tests; unit = JUnit only"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - unit
+
+env:
+  GRADLE_OPTS: -Dorg.gradle.daemon=false
+  CI: "true"
+
+jobs:
+  test:
+    name: Build & Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: cccpeducation/cccp-ci-base@sha256:03ead3787ed8f09068cc582191e4cd8f5e48e3ce696fe53836ecd826de57ea1f
+
+    defaults:
+      run:
+        working-directory: container-provision-plugin
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Verify Gradle wrapper version
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+        with:
+          wrapper-path: container-provision-plugin/gradle/wrapper/gradle-wrapper.properties
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      # Local = Build, Tests = CI (CP-5). `all` is the release gate; `unit` is
+      # the fast JUnit path for an iteration run.
+      - name: Check
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.scope }}" = "unit" ]; then
+            ./gradlew test --no-daemon --console=plain
+          else
+            ./gradlew check --no-daemon --console=plain
+          fi
+
+  ollama-smoke:
+    name: Ollama runtime smoke (qwen3:0.6b, 11466)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Ollama
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://ollama.com/install.sh -o /tmp/ollama-install.sh
+          sudo sh /tmp/ollama-install.sh
+
+      - name: Cache Ollama models
+        uses: actions/cache@v6
+        with:
+          path: ~/.ollama/models
+          key: ollama-qwen3-0.6b-${{ runner.os }}-v1
+
+      # CI/CD exception (AGENTS.adoc): dedicated port 11466, light local model.
+      - name: Serve, pull and run
+        shell: bash
+        env:
+          OLLAMA_HOST: 127.0.0.1:11466
+        run: |
+          set -euo pipefail
+          ollama serve &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for _ in $(seq 1 60); do
+            if curl -fsS "http://127.0.0.1:11466/api/tags" >/dev/null 2>&1; then
+              break
+            fi
+            sleep 2
+          done
+          curl -fsS "http://127.0.0.1:11466/api/tags" >/dev/null
+          ollama pull qwen3:0.6b
+          ollama run qwen3:0.6b "Reply with OK"

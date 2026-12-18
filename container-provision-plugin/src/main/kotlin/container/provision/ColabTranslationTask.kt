@@ -5,12 +5,13 @@ import org.gradle.api.DefaultTask
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 
+@DisableCachingByDefault(because = "Drives a browser/Colab session; a run is never cacheable.")
 abstract class ColabTranslationTask : DefaultTask() {
-
     @get:Input
     abstract val colabNotebookUrl: Property<String>
 
@@ -42,44 +43,54 @@ abstract class ColabTranslationTask : DefaultTask() {
             return null
         }
 
-        private fun isCdpReady(port: Int): Boolean = try {
-            val conn = URL("http://localhost:$port/json/version").openConnection() as HttpURLConnection
-            conn.connectTimeout = 1000
-            conn.readTimeout = 1000
-            conn.responseCode == 200
-        } catch (e: Exception) {
-            false
-        }
+        private fun isCdpReady(port: Int): Boolean =
+            try {
+                val conn = URL("http://localhost:$port/json/version").openConnection() as HttpURLConnection
+                conn.connectTimeout = 1000
+                conn.readTimeout = 1000
+                conn.responseCode == 200
+            } catch (e: Exception) {
+                false
+            }
 
-        private fun gitRemoteHeadSha(repoUrl: String): String? = try {
-            val r = ProcessBuilder("git", "ls-remote", repoUrl, "refs/heads/main")
-                .redirectErrorStream(true).start()
-            val out = r.inputStream.bufferedReader().readText().trim()
-            r.waitFor()
-            if (out.isEmpty()) null else out.split("\\s+".toRegex()).first()
-        } catch (e: Exception) {
-            null
-        }
+        private fun gitRemoteHeadSha(repoUrl: String): String? =
+            try {
+                val r =
+                    ProcessBuilder("git", "ls-remote", repoUrl, "refs/heads/main")
+                        .redirectErrorStream(true)
+                        .start()
+                val out =
+                    r.inputStream
+                        .bufferedReader()
+                        .readText()
+                        .trim()
+                r.waitFor()
+                if (out.isEmpty()) null else out.split("\\s+".toRegex()).first()
+            } catch (e: Exception) {
+                null
+            }
     }
 
     @TaskAction
     fun provisionColab() {
-        val chromeBin = resolveChromium()
-            ?: throw RuntimeException("Chromium binary not found")
+        val chromeBin =
+            resolveChromium()
+                ?: throw RuntimeException("Chromium binary not found")
         logger.lifecycle("Chromium: $chromeBin")
 
         val snapDir = "/snap/chromium/current/usr/lib/chromium-browser"
         val userDataDir = chromeUserDataDir.orNull
 
-        val launchArgs = mutableListOf(
-            chromeBin,
-            "--remote-debugging-port=$CDP_PORT",
-            "--remote-debugging-address=127.0.0.1",
-            "--no-first-run",
-            "--no-default-browser-check",
-            "--disable-blink-features=AutomationControlled",
-            colabNotebookUrl.get()
-        )
+        val launchArgs =
+            mutableListOf(
+                chromeBin,
+                "--remote-debugging-port=$CDP_PORT",
+                "--remote-debugging-address=127.0.0.1",
+                "--no-first-run",
+                "--no-default-browser-check",
+                "--disable-blink-features=AutomationControlled",
+                colabNotebookUrl.get(),
+            )
         if (!userDataDir.isNullOrBlank()) {
             val profileDir = File(userDataDir)
             launchArgs.add("--user-data-dir=${profileDir.parentFile.absolutePath}")
@@ -152,30 +163,31 @@ abstract class ColabTranslationTask : DefaultTask() {
                     }
 
                     if (!runAllClicked) {
-                        val strategies = listOf<Pair<String, () -> Unit>>(
-                            "colab-runall-button" to {
-                                val btn = page.querySelector("colab-runall-button")
-                                if (btn != null && btn.isVisible()) {
-                                    btn.click()
+                        val strategies =
+                            listOf<Pair<String, () -> Unit>>(
+                                "colab-runall-button" to {
+                                    val btn = page.querySelector("colab-runall-button")
+                                    if (btn != null && btn.isVisible()) {
+                                        btn.click()
+                                        runAllClicked = true
+                                    }
+                                },
+                                "[label*=\"Run all\"]" to {
+                                    val loc = page.locator("[label*=\"Run all\"]").first()
+                                    if (loc.isVisible()) {
+                                        loc.click()
+                                        runAllClicked = true
+                                    }
+                                },
+                                "Runtime menu → Run all" to {
+                                    page.getByText("Runtime").first().click()
+                                    Thread.sleep(1000)
+                                    val ra = page.getByText("Run all").first()
+                                    ra.waitFor()
+                                    ra.click()
                                     runAllClicked = true
-                                }
-                            },
-                            "[label*=\"Run all\"]" to {
-                                val loc = page.locator("[label*=\"Run all\"]").first()
-                                if (loc.isVisible()) {
-                                    loc.click()
-                                    runAllClicked = true
-                                }
-                            },
-                            "Runtime menu → Run all" to {
-                                page.getByText("Runtime").first().click()
-                                Thread.sleep(1000)
-                                val ra = page.getByText("Run all").first()
-                                ra.waitFor()
-                                ra.click()
-                                runAllClicked = true
-                            }
-                        )
+                                },
+                            )
                         for ((name, action) in strategies) {
                             try {
                                 logger.lifecycle("  Trying strategy: $name")

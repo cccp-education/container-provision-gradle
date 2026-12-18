@@ -1,0 +1,30 @@
+= Session 007 — CP-5 : workflow CI + runtime Ollama
+:session: 007
+:borough: KINSHASA — container-provision-gradle
+:date: 2026-12-18
+
+== Mission
+Fermer le trou CP-5 : le borough n'avait **aucun workflow CI** (constat S-437).
+Ajouter la validation manuelle + le smoke runtime Ollama `qwen3:0.6b` sur le
+port CI dédié 11466.
+
+== Livré
+* `.github/workflows/test.yml` :
+  ** `test` (`workflow_dispatch`, `scope=all|unit`) : `./gradlew check` (all)
+     ou `./gradlew test` (unit) dans `container-provision-plugin/` ;
+  ** `ollama-smoke` : installe Ollama, cache `~/.ollama/models`, `ollama serve`
+     sur `127.0.0.1:11466`, `ollama pull qwen3:0.6b`, `ollama run` — exception
+     CI/CD (ports 11466-11467, modèle local).
+* Assainissement pour rendre le gate vert :
+  ** `ktlintFormat` (2 fichiers) + ligne > 160 corrigée
+     (`ContainerProvisionExtension`) ;
+  ** `ColabTranslationTask` annoté `@DisableCachingByDefault` (validatePlugins).
+
+== Preuves locales (Local = Build)
+* `compileKotlin` / `compileTestKotlin` VERTS.
+* `ktlintCheck` VERT, `validatePlugins` VERT, `check -x test` VERT.
+* YAML validé (`ruby -ryaml`).
+
+== Reste
+* CP-1d (run Colab end-to-end) et CP-3/CP-4 restent ouverts.
+* CP-6 ✅ : `container-provision-plugin 0.0.2` publié Central + Portal (S-437).

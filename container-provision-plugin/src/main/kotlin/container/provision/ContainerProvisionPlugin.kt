@@ -4,7 +4,6 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 
 class ContainerProvisionPlugin : Plugin<Project> {
-
     override fun apply(project: Project) {
         val ext = project.extensions.create("containerProvision", ContainerProvisionExtension::class.java)
 
@@ -16,7 +15,7 @@ class ContainerProvisionPlugin : Plugin<Project> {
             task.siteRepoUrl.set(project.findProperty("cpr.siteRepoUrl")?.toString() ?: ext.siteRepoUrl)
             task.chromeUserDataDir.set(
                 project.findProperty("cpr.chromeUserDataDir")?.toString()
-                    ?: ext.chromeUserDataDir
+                    ?: ext.chromeUserDataDir,
             )
         }
     }
