@@ -14,12 +14,19 @@ version = "0.0.1"
 val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"
 
 dependencies {
+    // Issue #5 — build-time only: publishing the platform pushed its
+    // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
     if (centralChannel) {
-        implementation(platform("education.cccp:workspace-bom:0.0.248"))
+        compileOnly(platform("education.cccp:workspace-bom:0.0.248"))
+        testImplementation(platform("education.cccp:workspace-bom:0.0.248"))
     } else {
-        implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.248"))
+        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.248"))
+        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.248"))
     }
-    implementation("com.microsoft.playwright:playwright")
+    // Issue #5 — the BOM is build-time only, so the dependency is pinned explicitly.
+    implementation("com.microsoft.playwright:playwright:1.52.0")
+    // Issue #5 — suppress the Kotlin plugin's default `kotlin-stdlib` publishing.
+    compileOnly(kotlin("stdlib"))
 }
 
 gradlePlugin {
