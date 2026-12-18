@@ -1,0 +1,24 @@
+= Session 006 — Issue #5 : frontière kotlin-stdlib
+:session: 6
+:borough: KINSHASA — container-provision-gradle
+:date: 2026-12-18
+:commit: b8c7e4e
+
+== Mission
+Rollout issue #5. `container-provision-plugin` publiait la plateforme BOM
+(contrainte `kotlin-stdlib 2.5.0`) et une dépendance Playwright versionless
+(fournie par la BOM). Développement **sans publication**.
+
+== Correctif
+* BOM → `compileOnly(platform(...))` + `testImplementation(platform(...))`.
+* Playwright **épinglé** (`com.microsoft.playwright:playwright:1.52.0`).
+* Défaut `kotlin-stdlib` supprimé (`compileOnly(kotlin("stdlib"))`).
+* Garde `container.provision.PublishedKotlinStdBoundaryTest`.
+
+== Vérifications
+* POM : aucune dépendance `kotlin-stdlib`, aucun `dependencyManagement`.
+* Compiles VERTS (pas de workflow CI dans ce repo).
+* Zéro test local, zéro publication.
+
+== Suites
+Release au train `0.0.249`.
