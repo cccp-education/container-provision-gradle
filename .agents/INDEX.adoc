@@ -1,4 +1,5 @@
 = INDEX — container-provision-gradle
+_Derniere mise a jour_ : 2026-12-19 — Session 015 — Re-pin catalogue 0.0.251 (train bakery 0.0.85) ; `help` VERT. Rapport `.agents/sessions/015-catalog-0.0.251.adoc`._
 
 _Derniere mise a jour : 2026-12-18 — Session 014 — **CP-5 ✅** : workflow CI manuel (`scope=all|unit`) + smoke runtime Ollama `qwen3:0.6b` (port 11466) ; assainissement `ktlint` + `validatePlugins` (`@DisableCachingByDefault`). Version servie **0.0.2** (Central + Portal, S-437). Rapport `.agents/sessions/014-cp5-ci-workflow.adoc`.
 _Derniere mise a jour (antérieure) : 2026-11-15 — Session 009 — GBL-014-5 : settings conditionnels `-Pchannel` (défaut `jitpack`) + shim conventions `0.0.20` (GBL-014 US-5)_
