@@ -2,6 +2,7 @@ plugins {
     id("education.cccp.build.gradle-plugin")
     id("education.cccp.build.publishing")
     id("education.cccp.build.lint")
+    id("education.cccp.build.quality")
     id("com.gradle.plugin-publish") version "2.2.1"
 }
 

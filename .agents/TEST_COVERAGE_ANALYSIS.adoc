@@ -22,3 +22,9 @@ Aucun test modifié ni ajouté. `PublishedKotlinStdBoundaryTest` (garde issue #5
 lit `build.gradle.kts` et reste valide (assertions `compileOnly(platform(`,
 `compileOnly(kotlin("stdlib"))`, Playwright 1.52.0 inchangées). Aucune garde ne
 lisait `settings.gradle.kts`.
+
+== Session 017 (2026-12-29) — CNV-21-4
+
+Aucun test modifié ni ajouté. La convention `quality` (warnings-as-errors,
+explicit API strict, ABI, locking) ne change aucun test :
+`PublishedKotlinStdBoundaryTest` reste valide. Preuve = CI.

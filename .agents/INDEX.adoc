@@ -1,4 +1,5 @@
 = INDEX — container-provision-gradle
+_Dernière mise à jour : 2026-12-29 — Session 017 — CNV-21-4 : convention `education.cccp.build.quality` (0.0.57) adoptée (warnings-as-errors, explicit API strict, ABI, locking) ; `api/container-provision-plugin.api` + lockfiles commités ; gates locales VERTS ; rapport `.agents/sessions/017-cnv-21-4-quality-adoption.adoc`._
 _Dernière mise à jour : 2026-12-29 — Session 016 — CNV-21-5 : settings plugin `build.workspace` 0.0.57 (racine + plugin), catalogue/BOM `0.0.268`, plugins conventions sans version ; compiles + ktlintCheck + validatePlugins VERTS ; rapport `.agents/sessions/016-cnv-21-5-adoption-conventions-0.0.57.adoc`._
 _Derniere mise a jour_ : 2026-12-19 — Session 015 — Re-pin catalogue 0.0.251 (train bakery 0.0.85) ; `help` VERT. Rapport `.agents/sessions/015-catalog-0.0.251.adoc`._
 
@@ -6,8 +7,9 @@ _Derniere mise a jour : 2026-12-18 — Session 014 — **CP-5 ✅** : workflow C
 _Derniere mise a jour (antérieure) : 2026-11-15 — Session 009 — GBL-014-5 : settings conditionnels `-Pchannel` (défaut `jitpack`) + shim conventions `0.0.20` (GBL-014 US-5)_
 _Dernière mise à jour : 2026-11-13_
 _Session en cours : aucune_
-_Session terminée : 016 — CNV-21-5 : adoption conventions 0.0.57 + settings plugin `education.cccp.build.workspace` ✅ TERMINÉ_
-_Sessions terminées : 16 (000→016)_
+_Session terminée : 017 — CNV-21-4 : adoption convention `education.cccp.build.quality` ✅ TERMINÉ_
+_Sessions terminées : 17 (000→017)_
+_Prochaine session : 018 — CP-1 / CP-1d : worker de traduction Colab (`provisionColabTranslation`)_
 
 == Roadmap
 

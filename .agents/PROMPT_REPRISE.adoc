@@ -1,30 +1,30 @@
 = PROMPT_REPRISE — container-provision-gradle
-:session: 016
+:session: 017
 :date: 2026-12-29
-:etat: CNV-21-5 TERMINÉE — conventions 0.0.57 + settings plugin build.workspace
-:epic_actif: CNV-21 (vague 2) — adoption conventions 0.0.57
-:epic_suivant: CP-1 / CP-1d (worker de traduction Colab) — session 017
+:etat: CNV-21-4 TERMINÉE — convention quality adoptée
+:epic_actif: CNV-21 (vague 2) — conventions 0.0.57
+:epic_suivant: CP-1 / CP-1d (worker de traduction Colab) — session 018
 
-== Session 016 terminée — CNV-21-5
+== Session 017 terminée — CNV-21-4
 
-* Settings plugin `education.cccp.build.workspace` 0.0.57 (racine +
-  `container-provision-plugin`), `workspaceConventions` : catalogue `0.0.268`,
-  JitPack catalogue `0.0.136`, conventions JitPack `0.0.19`,
-  `projectName` = `container-provision-gradle` / `container-provision-plugin`.
-* Plugins `education.cccp.build.*` sans version (classpath settings) ;
-  `com.gradle.plugin-publish` 2.2.1 et `education.cccp.container-provision`
-  0.0.2 restent versionnés (hors classpath conventions).
-* Plateforme BOM centrale `0.0.251 → 0.0.268` ; branche JitPack conservée en
-  donnée `0.0.251`. Bloc `nmcpSettings` tolérant conservé.
-* Compiles + `ktlintCheck` + `validatePlugins` VERTS (plugin) ; `help` VERT
-  (racine). `compileFunctionalTestKotlin` absent (pas de source set).
-* Aucun test local, zéro secret, aucun bump/publication/tag.
-* Surface consommateur modifiée ? **non**.
-* CI manuelle `test.yml` (scope `all`, commit `0d6f02a`) : run `52463255242`
-  **verte** (`Build & Test` ✅ + `Ollama runtime smoke` ✅).
-* Rapport : `.agents/sessions/016-cnv-21-5-adoption-conventions-0.0.57.adoc`.
+* Convention `education.cccp.build.quality` (conventions `0.0.57`) appliquée
+  dans `container-provision-plugin/build.gradle.kts` (build autonome CI) :
+  warnings-as-errors, explicit API strict, validation ABI, dependency locking.
+  Build racine consommateur exclu du périmètre.
+* Explicit API : 13 déclarations publiques rendues explicites (visibilité) dans
+  `ColabTranslationTask.kt`, `ContainerProvisionExtension.kt`,
+  `ContainerProvisionPlugin.kt`.
+* Warnings-as-errors : 1 warning corrigé (`URL(String)` déprécié →
+  `URI(String).toURL()`).
+* `api/container-provision-plugin.api` + `gradle.lockfile` +
+  `settings-gradle.lockfile` générés et commités.
+* Gates locales VERTS : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
+  `validatePlugins`, `checkKotlinAbi`. Aucun test local, zéro secret, aucun
+  bump/publication/tag. Surface consommateur modifiée ? **non**.
+* CI manuelle `test.yml` (scope `all`) : résultat consigné dans le rapport
+  `.agents/sessions/017-cnv-21-4-quality-adoption.adoc`.
 
-== Prochaine mission (session 017) — CP-1 / CP-1d
+== Prochaine mission (session 018) — CP-1 / CP-1d
 
 Reprise du worker de traduction (`provisionColabTranslation`).
 

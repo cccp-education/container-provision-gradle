@@ -14,3 +14,12 @@
 * Settings plugin `education.cccp.build.workspace` 0.0.57 (racine + `container-provision-plugin`) + catalogue `0.0.268`.
 * Compiles + `ktlintCheck` + `validatePlugins` VERTS (plugin) ; `help` VERT (racine) ; aucun bump/publication/tag ; surface consommateur ? non.
 * Rapport `container-provision-gradle/.agents/sessions/016-cnv-21-5-adoption-conventions-0.0.57.adoc`.
+
+== Session 017 — 2026-12-29 — CNV-21-4 adoption convention `quality`
+
+=== Fait
+* Convention `education.cccp.build.quality` (0.0.57) appliquée dans `container-provision-plugin/build.gradle.kts` (explicit API strict, warnings-as-errors, ABI, locking).
+* 13 déclarations publiques explicites (visibilité) + 1 warning corrigé (`URL` → `URI.toURL()`).
+* `api/container-provision-plugin.api` + `gradle.lockfile` + `settings-gradle.lockfile` commités.
+* Gates locales (`compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `validatePlugins`, `checkKotlinAbi`) VERTS ; aucun bump/publication/tag ; surface consommateur ? non.
+* Rapport `container-provision-gradle/.agents/sessions/017-cnv-21-4-quality-adoption.adoc`.

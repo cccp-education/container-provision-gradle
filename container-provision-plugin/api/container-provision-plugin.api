@@ -1,0 +1,31 @@
+public abstract class container/provision/ColabTranslationTask : org/gradle/api/DefaultTask {
+	public static final field Companion Lcontainer/provision/ColabTranslationTask$Companion;
+	public fun <init> ()V
+	public abstract fun getChromeUserDataDir ()Lorg/gradle/api/provider/Property;
+	public abstract fun getColabNotebookUrl ()Lorg/gradle/api/provider/Property;
+	public abstract fun getSiteRepoUrl ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTargetLangs ()Lorg/gradle/api/provider/Property;
+	public final fun provisionColab ()V
+}
+
+public final class container/provision/ColabTranslationTask$Companion {
+}
+
+public class container/provision/ContainerProvisionExtension {
+	public fun <init> ()V
+	public final fun getChromeUserDataDir ()Ljava/lang/String;
+	public final fun getColabNotebookUrl ()Ljava/lang/String;
+	public final fun getSiteRepoUrl ()Ljava/lang/String;
+	public final fun getTargetLangs ()Ljava/lang/String;
+	public final fun setChromeUserDataDir (Ljava/lang/String;)V
+	public final fun setColabNotebookUrl (Ljava/lang/String;)V
+	public final fun setSiteRepoUrl (Ljava/lang/String;)V
+	public final fun setTargetLangs (Ljava/lang/String;)V
+}
+
+public final class container/provision/ContainerProvisionPlugin : org/gradle/api/Plugin {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public fun apply (Lorg/gradle/api/Project;)V
+}
+

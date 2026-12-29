@@ -3,7 +3,7 @@ package container.provision
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 
-class ContainerProvisionPlugin : Plugin<Project> {
+public class ContainerProvisionPlugin : Plugin<Project> {
     override fun apply(project: Project) {
         val ext = project.extensions.create("containerProvision", ContainerProvisionExtension::class.java)
 

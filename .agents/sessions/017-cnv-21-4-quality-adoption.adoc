@@ -1,0 +1,50 @@
+= Session 017 — CNV-21-4 : adoption convention `education.cccp.build.quality`
+:session: 017
+:date: 2026-12-29
+:type: adoption convention qualité (conventions 0.0.57)
+:epic: CNV-21 (vague 2)
+:borough: container-provision-gradle
+:plugin: container-provision-plugin
+
+== Livré
+
+* Convention `education.cccp.build.quality` (conventions `0.0.57`) appliquée dans
+  `container-provision-plugin/build.gradle.kts` (build autonome utilisé par la
+  CI) : `allWarningsAsErrors`, explicit API strict (`compileKotlin`),
+  `abiValidation()`, `dependencyLocking.lockAllConfigurations()`.
+* Le build racine (`build.gradle.kts`, consommateur `.cucumber` +
+  `container-provision`) n'applique pas `quality` (hors périmètre).
+* Explicit API strict — 13 déclarations publiques dotées d'une visibilité
+  explicite dans 3 fichiers `src/main/kotlin` :
+  ** `ColabTranslationTask.kt` : classe, 4 propriétés `Property<String>`,
+  companion, `provisionColab()` (7) ;
+  ** `ContainerProvisionExtension.kt` : classe + 4 propriétés (5) ;
+  ** `ContainerProvisionPlugin.kt` : classe (1).
+* Warnings-as-errors — 1 warning corrigé : constructeur déprécié
+  `URL(String)` → `URI(String).toURL()` (`ColabTranslationTask.isCdpReady`).
+* ABI : `api/container-provision-plugin.api` généré (`updateKotlinAbi`) et
+  commité.
+* Locking : `gradle.lockfile` + `settings-gradle.lockfile` générés
+  (`dependencies --write-locks`) et commités. Le lockfile settings épingle
+  `education.cccp:workspace-catalog:0.0.268`.
+* Garde existante `PublishedKotlinStdBoundaryTest` inchangée et valide
+  (aucune assertion sur les plugins ni les lockfiles).
+
+== Vérifications locales (Local = Build, aucun test local)
+
+[source,shell]
+----
+# container-provision-plugin/
+./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins checkKotlinAbi --no-daemon
+----
+
+* Build **SUCCESSFUL** : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
+  `validatePlugins`, `checkKotlinAbi` VERTS.
+* `compileFunctionalTestKotlin` : tâche absente (pas de source set
+  `functionalTest`).
+* Aucun `test`/`check`/`build` local, zéro secret, aucun bump/publication/tag.
+* Surface consommateur modifiée ? **non**.
+
+== CI manuelle (`workflow_dispatch`)
+
+* CI en cours de déclenchement (à compléter ci-dessous après le push).

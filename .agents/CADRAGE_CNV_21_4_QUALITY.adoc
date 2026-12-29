@@ -1,0 +1,48 @@
+= Cadrage CNV-21-4 — Adoption convention `education.cccp.build.quality`
+:date: 2026-12-29
+:statut: ✅ TERMINÉ (session 017)
+:epic: CNV-21 (conventions over configuration) — vague 2
+:borough: container-provision-gradle
+:plugin: container-provision-plugin
+
+== Contexte
+
+La session 016 (CNV-21-5) a migré les deux `settings.gradle.kts` vers le
+settings plugin `education.cccp.build.workspace` `0.0.57` (catalogue/BOM
+`0.0.268`). Le borough reste sans la convention `quality` : les garanties
+de qualité (warnings-as-errors, explicit API strict, validation ABI,
+dependency locking) ne sont pas appliquées à `container-provision-plugin`.
+
+Pattern pilote établi par `document-gradle` (S-347) et `bureau-gradle`
+(S-009) : appliquer `education.cccp.build.quality` (conventions `0.0.57`)
+dans le build autonome du plugin, sans toucher au build racine consommateur.
+
+== Objectif
+
+. Appliquer `id("education.cccp.build.quality")` dans
+  `container-provision-plugin/build.gradle.kts`.
+. Corriger l'explicit API strict sur les déclarations publiques de
+  `src/main/kotlin` (visibilité `public`, types de retour/propriétés
+  explicites).
+. Corriger les warnings-as-errors (main + tests).
+. Générer et commiter `api/container-provision-plugin.api`
+  (`updateKotlinAbi`).
+. Générer les lockfiles (`--write-locks`) : `gradle.lockfile` +
+  `settings-gradle.lockfile` (fallback `help --write-locks`).
+. Vérifs locales (Local = Build, aucun test local) : `compileKotlin`,
+  `compileTestKotlin`, `ktlintCheck`, `validatePlugins`, `checkKotlinAbi`.
+. Clôture 8 étapes + CI manuelle `test.yml` (`scope=all`) consignée.
+
+== Périmètre
+
+* `container-provision-plugin/` uniquement (build autonome CI).
+* Le build racine (`build.gradle.kts`, consommateur `.cucumber` +
+  `container-provision`) n'applique PAS `quality`.
+
+== Critères d'acceptation
+
+* `quality` appliquée, compiles + `ktlintCheck` + `validatePlugins` +
+  `checkKotlinAbi` VERTS.
+* `api/*.api` + lockfiles commités.
+* Aucun bump/publication/tag ; surface consommateur non modifiée.
+* CI manuelle verte consignée dans le rapport de session 017.

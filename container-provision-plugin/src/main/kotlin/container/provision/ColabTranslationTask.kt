@@ -8,23 +8,23 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
 import java.io.File
 import java.net.HttpURLConnection
-import java.net.URL
+import java.net.URI
 
 @DisableCachingByDefault(because = "Drives a browser/Colab session; a run is never cacheable.")
-abstract class ColabTranslationTask : DefaultTask() {
+public abstract class ColabTranslationTask : DefaultTask() {
     @get:Input
-    abstract val colabNotebookUrl: Property<String>
+    public abstract val colabNotebookUrl: Property<String>
 
     @get:Input
-    abstract val targetLangs: Property<String>
+    public abstract val targetLangs: Property<String>
 
     @get:Input
-    abstract val siteRepoUrl: Property<String>
+    public abstract val siteRepoUrl: Property<String>
 
     @get:Input
-    abstract val chromeUserDataDir: Property<String>
+    public abstract val chromeUserDataDir: Property<String>
 
-    companion object {
+    public companion object {
         private const val CDP_PORT = 9222
         private const val POLL_INTERVAL_MS = 30_000L
         private const val COMPLETION_TIMEOUT_MS = 30 * 60 * 1000L // 30 minutes
@@ -45,7 +45,7 @@ abstract class ColabTranslationTask : DefaultTask() {
 
         private fun isCdpReady(port: Int): Boolean =
             try {
-                val conn = URL("http://localhost:$port/json/version").openConnection() as HttpURLConnection
+                val conn = URI("http://localhost:$port/json/version").toURL().openConnection() as HttpURLConnection
                 conn.connectTimeout = 1000
                 conn.readTimeout = 1000
                 conn.responseCode == 200
@@ -72,7 +72,7 @@ abstract class ColabTranslationTask : DefaultTask() {
     }
 
     @TaskAction
-    fun provisionColab() {
+    public fun provisionColab() {
         val chromeBin =
             resolveChromium()
                 ?: throw RuntimeException("Chromium binary not found")
