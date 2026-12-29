@@ -49,3 +49,11 @@
   `container-provision` 0.0.2 résolus).
 * Aucun test local, zéro secret, aucun bump/publication/tag.
 * Surface consommateur modifiée ? **non**.
+
+== CI manuelle (`workflow_dispatch`)
+
+* `gh workflow run test.yml --repo cccp-education/container-provision-gradle`
+  (scope `all`, commit `0d6f02a`).
+* Run `52463255242` : **success** — jobs `Build & Test` ✅ et
+  `Ollama runtime smoke (qwen3:0.6b, 11466)` ✅.
+* URL : https://github.com/cccp-education/container-provision-gradle/actions/runs/52463255242
