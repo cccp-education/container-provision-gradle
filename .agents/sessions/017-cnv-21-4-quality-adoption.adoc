@@ -47,4 +47,8 @@
 
 == CI manuelle (`workflow_dispatch`)
 
-* CI en cours de déclenchement (à compléter ci-dessous après le push).
+* `gh workflow run test.yml --repo cccp-education/container-provision-gradle -f scope=all`
+  (commit `ff3734f`).
+* Run `52468143183` : **success** — jobs `Build & Test` ✅ (1m13s, `./gradlew check`)
+  et `Ollama runtime smoke (qwen3:0.6b, 11466)` ✅ (42s).
+* URL : https://github.com/cccp-education/container-provision-gradle/actions/runs/52468143183
