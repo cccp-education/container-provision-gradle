@@ -1,0 +1,51 @@
+= Session 016 — CNV-21-5 : adoption conventions 0.0.57 + settings plugin `build.workspace`
+:session: 016
+:date: 2026-12-29
+:type: rollout conventions 0.0.57 + settings plugin
+:epic: CNV-21 (vague 2)
+
+== Livré
+
+* `container-provision-plugin/settings.gradle.kts` migré vers le settings plugin
+  `education.cccp.build.workspace` `0.0.57` : bootstrap `pluginManagement`,
+  `foojay` 1.0.0 + `nmcp.settings` 1.5.0 + `workspace` 0.0.57, bloc
+  `nmcpSettings` tolérant conservé, bloc
+  `workspaceConventions { catalogVersion = "0.0.268"; jitpackCatalogVersion =
+  "0.0.136"; jitpackConventionsVersion = "0.0.19"; projectName = "container-provision-plugin" }`.
+  Canal, dépôts DRM, catalogue `ws`, shim `useModule` et `rootProject.name`
+  délégués au plugin.
+* `settings.gradle.kts` racine migré de la même façon (`projectName =
+  "container-provision-gradle"`) car le build racine applique la convention
+  `education.cccp.build.cucumber` : `foojay` 1.0.0 + `workspace` 0.0.57,
+  `workspaceConventions` catalogue `0.0.268` / JitPack `0.0.136` / conventions
+  JitPack `0.0.19`.
+* `container-provision-plugin/build.gradle.kts` : plugins `education.cccp.build.*`
+  déclarés **sans version** (classpath settings) ; `com.gradle.plugin-publish`
+  2.2.1 reste versionné (absent du classpath) ; plateforme BOM centrale
+  `0.0.251 → 0.0.268`, branche JitPack conservée en donnée `0.0.251`.
+* `build.gradle.kts` racine : convention `education.cccp.build.cucumber` sans
+  version ; `education.cccp.container-provision` 0.0.2 reste versionné
+  (artefact consommé) ; bloc `repositories` retiré (`PREFER_SETTINGS`).
+* Gardes locales : `PublishedKotlinStdBoundaryTest` lit `build.gradle.kts`
+  (assertions `compileOnly(platform(`, `compileOnly(kotlin("stdlib"))`,
+  Playwright 1.52.0 inchangées) — aucune garde ne lit `settings.gradle.kts`,
+  aucune adaptation requise.
+
+== Vérifications locales (Local = Build, aucun test local)
+
+[source,shell]
+----
+# container-provision-plugin/
+./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins --no-daemon
+# racine
+./gradlew help --no-daemon
+----
+
+* Plugin : Build **SUCCESSFUL** (`compileKotlin`, `compileTestKotlin`,
+  `ktlintCheck`, `validatePlugins` VERTS). `compileFunctionalTestKotlin` :
+  tâche absente (pas de source set `functionalTest` / convention
+  `functional-test` non appliquée) — `NO-SOURCE` côté Gradle.
+* Racine : Build **SUCCESSFUL** (settings plugin + catalogue 0.0.268 + plugin
+  `container-provision` 0.0.2 résolus).
+* Aucun test local, zéro secret, aucun bump/publication/tag.
+* Surface consommateur modifiée ? **non**.

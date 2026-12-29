@@ -1,12 +1,13 @@
 = INDEX — container-provision-gradle
+_Dernière mise à jour : 2026-12-29 — Session 016 — CNV-21-5 : settings plugin `build.workspace` 0.0.57 (racine + plugin), catalogue/BOM `0.0.268`, plugins conventions sans version ; compiles + ktlintCheck + validatePlugins VERTS ; rapport `.agents/sessions/016-cnv-21-5-adoption-conventions-0.0.57.adoc`._
 _Derniere mise a jour_ : 2026-12-19 — Session 015 — Re-pin catalogue 0.0.251 (train bakery 0.0.85) ; `help` VERT. Rapport `.agents/sessions/015-catalog-0.0.251.adoc`._
 
 _Derniere mise a jour : 2026-12-18 — Session 014 — **CP-5 ✅** : workflow CI manuel (`scope=all|unit`) + smoke runtime Ollama `qwen3:0.6b` (port 11466) ; assainissement `ktlint` + `validatePlugins` (`@DisableCachingByDefault`). Version servie **0.0.2** (Central + Portal, S-437). Rapport `.agents/sessions/014-cp5-ci-workflow.adoc`.
 _Derniere mise a jour (antérieure) : 2026-11-15 — Session 009 — GBL-014-5 : settings conditionnels `-Pchannel` (défaut `jitpack`) + shim conventions `0.0.20` (GBL-014 US-5)_
 _Dernière mise à jour : 2026-11-13_
 _Session en cours : aucune_
-_Session terminée : 009 — GBL-014-5 / GBL-014-4 : settings conditionnels au canal, shim `conventions-plugin:0.0.20`, `CHANNEL OK` racine_
-_Sessions terminées : 15 (000→014)_
+_Session terminée : 016 — CNV-21-5 : adoption conventions 0.0.57 + settings plugin `education.cccp.build.workspace` ✅ TERMINÉ_
+_Sessions terminées : 16 (000→016)_
 
 == Roadmap
 
@@ -57,6 +58,8 @@ container-provision-gradle/
 | 005 | 2026-07-01 | dev + arch | Contournement blocage Google (Chromium subprocess + CDP + Ctrl+F9) + architecture plugin indépendant + polling git | 7/10
 | 006 | 2026-07-14 | dev + arch | Rotation LLM api-key-pool + abandon Colab/Playwright — bakery-plugin intégré, 13/13 traduits | 7/10
 | 014 | 2026-12-18 | CI + release | CP-5 : workflow manuel (`scope=all\|unit`) + smoke Ollama `qwen3:0.6b` (11466) ; ktlint/validatePlugins verts ; 0.0.2 publié (S-437) | 8/10
+| 015 | 2026-12-19 | build | Re-pin catalogue/BOM 0.0.251 (train bakery 0.0.85) ; `help` VERT | 7/10
+| 016 | 2026-12-29 | build + conventions | CNV-21-5 : settings plugin `build.workspace` 0.0.57 (racine + plugin), catalogue/BOM 0.0.268, plugins conventions sans version ; compiles + ktlintCheck + validatePlugins VERTS | 8/10
 |===
 
 == Fichiers

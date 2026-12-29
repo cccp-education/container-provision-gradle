@@ -1,11 +1,6 @@
 plugins {
-    id("education.cccp.build.cucumber") version "0.0.32"
+    id("education.cccp.build.cucumber")
     id("education.cccp.container-provision") version "0.0.2"
-}
-
-repositories {
-    mavenLocal()
-    mavenCentral()
 }
 
 containerProvision {

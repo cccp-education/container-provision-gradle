@@ -108,8 +108,9 @@
 
 * [x] Re-pin catalogue/BOM `0.0.251` (train bakery `0.0.85`) — ✅ S-015.
 
-== 🟡 CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` (planifié 2026-12-29)
+== ✅ CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` (TERMINÉ session 016 — 2026-12-29)
 
 * Cadré : `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`.
-* Périmètre : `container-provision-plugin` — settings plugin `education.cccp.build.workspace` 0.0.57, catalogue/BOM `0.0.268`, ids conventions sans version, gardes alignées, clôture session.
-* Priorité : P1 (généralisation CNV-21-4 ; vague 2 après les 10 boroughs CNV-21-2).
+* Livré : settings plugin `education.cccp.build.workspace` 0.0.57 (racine + `container-provision-plugin`), `workspaceConventions` catalogue `0.0.268` / JitPack catalogue `0.0.136` / conventions JitPack `0.0.19`, ids conventions sans version, plateforme BOM centrale `0.0.251 → 0.0.268` (branche JitPack `0.0.251` conservée en donnée), `nmcpSettings` tolérant conservé, gardes locales : aucune adaptation requise (`PublishedKotlinStdBoundaryTest` inchangé).
+* Vérifs : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `validatePlugins` VERTS (plugin ; `compileFunctionalTestKotlin` absent — pas de source set) ; `help` VERT (racine) ; aucun bump/publication/tag ; surface consommateur non modifiée.
+* Rapport : `.agents/sessions/016-cnv-21-5-adoption-conventions-0.0.57.adoc`.
