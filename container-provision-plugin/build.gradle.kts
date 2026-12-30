@@ -1,3 +1,5 @@
+import build.workspace.WorkspaceCatalogCoordinates
+
 plugins {
     id("education.cccp.build.gradle-plugin")
     id("education.cccp.build.publishing")
@@ -14,18 +16,18 @@ version = providers.gradleProperty("version").orElse(ws.versions.container.provi
 // GBL-014 — the Central BOM is a real platform; the JitPack BOM POM loses
 // `dependencyManagement` (not a valid platform) so the platform coordinate is
 // channel-projected (same pattern as bakery-gradle).
-val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"
+// PINS-BOM-5 — channel-aware workspace-bom platform derived from the `ws` catalogue.
+val workspaceBomPlatform: String =
+    WorkspaceCatalogCoordinates.workspaceBomNotation(
+        providers.gradleProperty("channel").getOrElse("central"),
+        ws.versions.workspace.bom.get(),
+    )
 
 dependencies {
     // Issue #5 — build-time only: publishing the platform pushed its
     // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
-    if (centralChannel) {
-        compileOnly(platform("education.cccp:workspace-bom:0.0.268"))
-        testImplementation(platform("education.cccp:workspace-bom:0.0.268"))
-    } else {
-        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.251"))
-        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.251"))
-    }
+    compileOnly(platform(workspaceBomPlatform))
+    testImplementation(platform(workspaceBomPlatform))
     // Issue #5 — the BOM is build-time only, so the dependency is pinned explicitly.
     implementation("com.microsoft.playwright:playwright:1.52.0")
     // Issue #5 — suppress the Kotlin plugin's default `kotlin-stdlib` publishing.

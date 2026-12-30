@@ -88,3 +88,8 @@ locales VERTS : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
 `validatePlugins`, `checkKotlinAbi`. Aucun test local, zéro secret, aucun
 bump/publication/tag. Surface consommateur modifiée ? **non**. Rapport
 `.agents/sessions/017-cnv-21-4-quality-adoption.adoc`.
+
+== Session 019 — 2026-12-30 — PINS-BOM-5
+Titre:: adoption `verifyWorkspaceBomPin` + re-pin catalogue/BOM `0.0.279` + locks rafraîchis
+Preuves:: `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS
+Rapport:: `.agents/sessions/019-pins-bom-5-rollout.adoc`

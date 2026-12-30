@@ -1,4 +1,10 @@
-= PROMPT_REPRISE — container-provision-gradle
+
+
+== Session 019 — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279 (2026-12-30)
+
+* `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Littéraux BOM remplacés par le helper channel-aware.
+* `verifyWorkspaceBomPin` (`-PverifyWorkspaceBomPin.enabled=true`) → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS. Aucun bump/publication/tag, aucun test local.
+* Rapport `.agents/sessions/019-pins-bom-5-rollout.adoc`.
 :session: 018
 :date: 2026-12-30
 :etat: CNV-25 TERMINÉE — Central Portal (nmcp) centralized via conventions 0.0.61
