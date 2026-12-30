@@ -23,3 +23,11 @@
 * `api/container-provision-plugin.api` + `gradle.lockfile` + `settings-gradle.lockfile` commités.
 * Gates locales (`compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `validatePlugins`, `checkKotlinAbi`) VERTS ; aucun bump/publication/tag ; surface consommateur ? non.
 * Rapport `container-provision-gradle/.agents/sessions/017-cnv-21-4-quality-adoption.adoc`.
+
+== Session 018 — 2026-12-30 — CNV-25 : Central Portal (nmcp) centralized via conventions 0.0.61
+
+=== Fait
+* Settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `nmcp.settings` local + `globalProps` + `nmcpSettings` retirés ; `workspaceConventions` inchangé.
+* Lock : `workspace-bom:0.0.278` (test classpath), `compileClasspath` conserve `0.0.268`.
+* Gates locales + `verifyCentralPortalCentralized` (0 finding) VERTS ; aucun bump/publication/tag ; surface consommateur ? non.
+* Rapport `container-provision-gradle/.agents/sessions/018-nmcp-centralized-rollout.adoc`.

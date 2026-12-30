@@ -122,3 +122,10 @@
 * Livré : `id("education.cccp.build.quality")` (conventions `0.0.57`) → warnings-as-errors, explicit API strict, validation ABI, dependency locking ; 13 déclarations publiques explicites (visibilité) + 1 warning corrigé (`URL(String)` → `URI(String).toURL()`) ; `api/container-provision-plugin.api`, `gradle.lockfile`, `settings-gradle.lockfile` commités.
 * Vérifs : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `validatePlugins`, `checkKotlinAbi` VERTS ; aucun test local, zéro secret, aucun bump/publication/tag ; surface consommateur non modifiée.
 * Rapport : `.agents/sessions/017-cnv-21-4-quality-adoption.adoc`.
+
+== ✅ CNV-25 — Central Portal (nmcp) centralized via conventions 0.0.61 (TERMINÉ session 018 — 2026-12-30)
+
+* Livré : `container-provision-plugin/settings.gradle.kts` — `id("com.gradleup.nmcp.settings").version("1.5.0")` retiré, blocs `globalProps` et `nmcpSettings { ... }` retirés ; settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions` inchangé (catalogue `0.0.268`). Build racine vérifié : aucun bloc nmcp local.
+* Lock : `dependencies --write-locks` → `workspace-bom:0.0.278` (test classpath), `compileClasspath` conserve `0.0.268`.
+* Vérifs : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `validatePlugins`, `checkKotlinAbi`, `verifyCentralPortalCentralized` (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`) VERTS ; aucun bump/publication/tag ; surface consommateur non modifiée.
+* Rapport : `.agents/sessions/018-nmcp-centralized-rollout.adoc`.
