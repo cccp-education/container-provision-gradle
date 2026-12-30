@@ -12,7 +12,7 @@ plugins {
     id("org.gradle.toolchains.foojay-resolver-convention").version("1.0.0")
     // CNV-20.6 / CNV-21-5 — channel, repositories, workspace catalogue `ws` and
     // JitPack shim are supplied by the shared settings plugin (data below).
-    id("education.cccp.build.workspace") version "0.0.57"
+    id("education.cccp.build.workspace") version "0.0.61"
 }
 
 workspaceConventions {
