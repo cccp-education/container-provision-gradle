@@ -1,0 +1,28 @@
+= Session 020 — 2026-12-31 — PINS-BOM-5 (reste) : pin settings `education.cccp.build.workspace` `0.0.57 → 0.0.61`
+:session: 020
+:date: 2026-12-31
+
+== Fait
+
+* `settings.gradle.kts` racine : pin `education.cccp.build.workspace`
+  `0.0.57 → 0.0.61` (cf. rollout PINS-BOM-5 piloté par `conventions-gradle`,
+  S-128 côté conventions). Sous-build `container-provision-plugin` déjà
+  `0.0.61` ; `catalogVersion` (`0.0.268`) et locks inchangés.
+* Preuves locales `--offline` : `./gradlew help --offline -q` racine ✅ ;
+  `./gradlew -p container-provision-plugin help --offline -q` ✅ ;
+  `compileKotlin compileTestKotlin --offline -q` sous-build ✅
+  (`compileKotlin` non enregistrée à la racine — build racine sans plugin
+  Kotlin, configuration prouvée par `help`).
+* Aucun bump/publication/tag/train ; aucun test local ; aucun lock modifié ;
+  zéro secret, zéro Python.
+
+== Validation
+
+* Commit `f8b43f7` (`build(settings): align workspace conventions plugin to
+  0.0.61 (PINS-BOM-5)`) ; aucun workflow CI déclenché (manuel uniquement).
+* Aucune preuve CI produite (hors périmètre local `help`/compile).
+
+== Reprise
+
+* Backlog ouvert : CP-1 / CP-1d (worker de traduction Colab) — voir
+  `.agents/PROMPT_REPRISE.adoc` ; aucun autre changement demandé.
