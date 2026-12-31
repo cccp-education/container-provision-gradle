@@ -75,4 +75,5 @@ reste `0.0.2`), sans publication distante, sans tag ni train.
 * Surface consommateur modifiée ? **non** (aucune source de production, aucune
   ABI, aucun POM ; outillage de build interne uniquement).
 * CI : `test.yml` manuel `scope=all` run **`52867252230`** **success** sur le
-  commit `e90889f` (`Build & Test` + `Ollama runtime smoke`).
+  commit `e90889f` (`Build & Test` + `Ollama runtime smoke`) ; vérification HEAD
+  commit `efa911e` run **`52867624322`** **success**.
