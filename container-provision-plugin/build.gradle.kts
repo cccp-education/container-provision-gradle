@@ -1,15 +1,9 @@
 import build.workspace.WorkspaceCatalogCoordinates
 
 plugins {
-    id("education.cccp.build.gradle-plugin")
-    id("education.cccp.build.publishing")
-    id("education.cccp.build.lint")
-    id("education.cccp.build.quality")
-    // CNV-HYG-3 — engineering hygiene convention resolved from the conventions
-    // source tree (see `settings.gradle.kts` source substitution): `verifyActionsPinned`
-    // scans the repository `.github/` tree and `verifyChangelogEntry` validates the
-    // CHANGELOG at the repository root (one level above this build).
-    id("education.cccp.build.hygiene")
+    // CNV-27 — ergonomic borough facade: gradle-plugin, publishing, quality,
+    // lint, kover and hygiene composed from the conventions source tree.
+    id("education.cccp.build.borough.plugin")
     id("com.gradle.plugin-publish") version "2.2.1"
 }
 
