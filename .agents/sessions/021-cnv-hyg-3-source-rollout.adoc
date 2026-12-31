@@ -74,5 +74,5 @@ reste `0.0.2`), sans publication distante, sans tag ni train.
   zéro Python.
 * Surface consommateur modifiée ? **non** (aucune source de production, aucune
   ABI, aucun POM ; outillage de build interne uniquement).
-* CI : `test.yml` manuel à déclencher après push (`scope=all`), consigné au
-  rapport.
+* CI : `test.yml` manuel `scope=all` run **`52867252230`** **success** sur le
+  commit `e90889f` (`Build & Test` + `Ollama runtime smoke`).

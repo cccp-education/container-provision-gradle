@@ -23,6 +23,8 @@ val conventionsSourceCandidates =
         File(settingsDir, "../.deps/conventions-gradle/conventions-plugin"),
         // Local sibling working tree (`conventions-gradle/` next to this repo).
         File(settingsDir, "../conventions-gradle/conventions-plugin"),
+        // Local sibling working tree in the workspace layout (`foundry/public/`).
+        File(settingsDir, "../../conventions-gradle/conventions-plugin"),
     )
 val conventionsSource =
     conventionsSourceCandidates.firstOrNull { dir ->
