@@ -5,7 +5,30 @@ plugins {
     id("education.cccp.build.publishing")
     id("education.cccp.build.lint")
     id("education.cccp.build.quality")
+    // CNV-HYG-3 — engineering hygiene convention resolved from the conventions
+    // source tree (see `settings.gradle.kts` source substitution): `verifyActionsPinned`
+    // scans the repository `.github/` tree and `verifyChangelogEntry` validates the
+    // CHANGELOG at the repository root (one level above this build).
+    id("education.cccp.build.hygiene")
     id("com.gradle.plugin-publish") version "2.2.1"
+}
+
+// CNV-HYG-3 — rollout of `education.cccp.build.hygiene` (source substitution, no
+// release/bump). `container-provision-plugin/` is the Gradle build directory while
+// the git repository root holds `.github/` and `CHANGELOG.md`, so both guards point
+// one level up. `evals` keeps its defaults (zero fixtures -> successful no-op).
+hygieneConventions {
+    actionsPinned {
+        enabled = true
+        rootDir = rootProject.projectDir.parentFile
+    }
+    changelog {
+        enabled = true
+        file = "../CHANGELOG.md"
+    }
+    evals {
+        enabled = true
+    }
 }
 
 group = "education.cccp"
@@ -20,7 +43,8 @@ version = providers.gradleProperty("version").orElse(ws.versions.container.provi
 val workspaceBomPlatform: String =
     WorkspaceCatalogCoordinates.workspaceBomNotation(
         providers.gradleProperty("channel").getOrElse("central"),
-        ws.versions.workspace.bom.get(),
+        ws.versions.workspace.bom
+            .get(),
     )
 
 dependencies {

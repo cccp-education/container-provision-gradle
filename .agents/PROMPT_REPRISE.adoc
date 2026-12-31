@@ -1,8 +1,16 @@
-= PROMPT_REPRISE — container-provision-gradle — Session 020 (close) → 021
-:session: 020
+= PROMPT_REPRISE — container-provision-gradle — Session 021 (close) → 022
+:session: 021
 :date: 2026-12-31
-:etat: ✅ S-020 — pin settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61` (PINS-BOM-5 reste) ; aucun bump/publication/tag/train
-:epic_actif: PINS-BOM-5 (volet pins settings ✅ S-020) ; CP-1 / CP-1d (worker de traduction Colab) à reprendre
+:etat: ✅ S-021 — CNV-HYG-3 rollout : `education.cccp.build.hygiene` adoptée par substitution source (`includeBuild` conditionnel + checkout CI `.deps/conventions-gradle`), `CHANGELOG.md` racine, actions épinglées SHA ; gardes locales `verifyActionsPinned`/`verifyChangelogEntry`/`verifyEvals` VERTES ; aucun bump/publication/tag/train ; CI manuelle à déclencher
+:epic_actif: CNV-HYG-3 rollout (container-provision ✅ S-021 ; reste flow/bureau/workspace + autres boroughs) ; CP-1 / CP-1d (worker de traduction Colab) à reprendre
+
+== Session 021 terminée — CNV-HYG-3 rollout (substitution source)
+
+* `container-provision-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source `conventions-gradle` (`.deps/conventions-gradle/conventions-plugin`, `../.deps/conventions-gradle/conventions-plugin`, `../conventions-gradle/conventions-plugin`) ; `conventions-plugin` reste `0.0.61`, `catalogVersion` `0.0.279` inchangé.
+* `container-provision-plugin/build.gradle.kts` : `id("education.cccp.build.hygiene")` + `hygieneConventions` (`actionsPinned.rootDir` racine dépôt, `changelog.file = "../CHANGELOG.md"`, `evals` défauts) ; fix ktlint préexistant `ws.versions.workspace.bom.get()`.
+* `CHANGELOG.md` racine créé ; `.github/actions/checkout-conventions-source/action.yml` créé ; `.github/workflows/test.yml` actions épinglées SHA + checkout conventions avant Gradle ; `.gitignore` `.deps/`.
+* Gates locales `--offline` : `compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT ; `verifyActionsPinned verifyChangelogEntry verifyEvals` VERT (`ACTIONS PIN OK: 2 file(s), 7 uses scanned, 0 warning(s)` ; `CHANGELOG OK` ; `EVALS OK`).
+* Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**. Rapport `.agents/sessions/021-cnv-hyg-3-source-rollout.adoc`.
 
 == Session 020 terminée — PINS-BOM-5 (reste) : settings plugin 0.0.61
 

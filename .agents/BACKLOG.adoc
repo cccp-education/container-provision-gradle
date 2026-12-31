@@ -135,3 +135,10 @@
 * `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, locks rafraîchis.
 * Littéraux BOM remplacés par le helper channel-aware.
 * `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag.
+
+== ✅ CNV-HYG-3 rollout — `education.cccp.build.hygiene` par substitution source (TERMINÉ session 021 — 2026-12-31)
+
+* Périmètre : `container-provision-plugin/` (build autonome CI) ; racine dépôt porte `.github/` + `CHANGELOG.md`.
+* Livré : `includeBuild` conditionnel du source `conventions-gradle` (`.deps/conventions-gradle/conventions-plugin` CI, `../conventions-gradle/conventions-plugin` local) ; `id("education.cccp.build.hygiene")` + `hygieneConventions` (`actionsPinned.rootDir` racine dépôt, `changelog.file = "../CHANGELOG.md"`, `evals` défauts) ; `CHANGELOG.md` racine ; action composite `checkout-conventions-source` ; `test.yml` actions SHA-pinned + checkout conventions avant Gradle ; `.gitignore` `.deps/`.
+* Vérifs locales `--offline` : `compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT ; `verifyActionsPinned verifyChangelogEntry verifyEvals` VERT (`ACTIONS PIN OK: 2 file(s), 7 uses scanned, 0 warning(s)` ; `CHANGELOG OK` ; `EVALS OK`).
+* Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**. Rapport `.agents/sessions/021-cnv-hyg-3-source-rollout.adoc`.

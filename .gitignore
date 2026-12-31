@@ -1,4 +1,5 @@
 .gradle/
+.deps/
 /build/
 container-provision-plugin/build/
 !gradle/wrapper/gradle-wrapper.jar

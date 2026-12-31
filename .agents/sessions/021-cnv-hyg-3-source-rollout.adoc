@@ -1,0 +1,78 @@
+= Session 021 — CNV-HYG-3 : rollout de `education.cccp.build.hygiene` par substitution source (container-provision-gradle)
+:date: 2026-12-31
+:session: 021
+:us: CNV-HYG-3 (rollout, 2e pilote avec CI réelle)
+:borough: container-provision-gradle (KINSHASA)
+
+== Mission
+
+Généraliser le pilote `codebase-gradle` (S-328) : consommer
+`education.cccp.build.hygiene` (`verifyActionsPinned`, `verifyChangelogEntry`,
+`verifyEvals`) par **substitution source** de `conventions-plugin`, sans release,
+sans bump (`conventions-plugin` reste `0.0.61`, `container-provision-plugin`
+reste `0.0.2`), sans publication distante, sans tag ni train.
+
+== Livré
+
+=== Substitution source
+
+* `container-provision-plugin/settings.gradle.kts` : liste de candidats
+  `.deps/conventions-gradle/conventions-plugin`,
+  `../.deps/conventions-gradle/conventions-plugin`,
+  `../conventions-gradle/conventions-plugin` ; `includeBuild` conditionnel si un
+  arbre source est présent (sinon résolution publiée inchangée). Le
+  `pluginManagement` et le settings plugin `education.cccp.build.workspace`
+  `0.0.61` sont inchangés (`catalogVersion = "0.0.279"`).
+
+=== Convention d'hygiène
+
+* `container-provision-plugin/build.gradle.kts` : application
+  `id("education.cccp.build.hygiene")` + configuration :
+  * `actionsPinned { enabled = true; rootDir = rootProject.projectDir.parentFile }`
+    (scan du `.github/` du dépôt : workflows + actions composites) ;
+  * `changelog { enabled = true; file = "../CHANGELOG.md" }` ;
+  * `evals { enabled = true }` (zéro fixture → no-op câblé à `check`).
+* `CHANGELOG.md` racine créé (Keep a Changelog 1.1.0 + SemVer, anglais,
+  `## [Unreleased]` + `### Validation`).
+* Fix `ktlintKotlinScriptCheck` préexistant dans `build.gradle.kts` :
+  chaîne `ws.versions.workspace.bom.get()` découpée
+  (`ws.versions.workspace.bom` puis `.get()`).
+
+=== Workflows / pins SHA
+
+* Nouvelle action composite `.github/actions/checkout-conventions-source/action.yml`
+  (checkout `cccp-education/conventions-gradle` `ref: main` dans
+  `.deps/conventions-gradle`, `actions/checkout` épinglé SHA, zéro secret).
+* `.github/workflows/test.yml` :
+  * actions épinglées SHA : `actions/checkout@3d3c42e5… # v7`,
+    `actions/cache@55cc8345… # v6`, `gradle/actions/setup-gradle@e8fca55a… # v6`,
+    `verify-gradle-wrapper@040c6a2662445bd04590ca893eb9ddb3b06c99c9 # v0.0.61` ;
+  * checkout du source conventions avant toute commande Gradle dans le job
+    `Build & Test` (substitution source, pas de release/bump).
+* `.gitignore` : ajout de `.deps/`.
+
+== Vérifications locales (aucun test local)
+
+[cols="3,2", options="header"]
+|===
+| Commande | Résultat
+| `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins --offline -q` | ✅ VERT (plugin)
+| `./gradlew verifyActionsPinned verifyChangelogEntry verifyEvals --offline` | ✅ BUILD SUCCESSFUL — `ACTIONS PIN OK: 2 file(s), 7 uses scanned, 0 warning(s)` ; `CHANGELOG OK: ../CHANGELOG.md (0 warning(s))` ; `EVALS OK: 0 rubric(s), 0 scenario(s), 0 warning(s)`
+| YAML (`ruby -ryaml YAML.load_file`) | ✅ `test.yml` + `action.yml` valides
+|===
+
+== Gouvernance
+
+* `.agents/PROMPT_REPRISE.adoc` (S-022), `.agents/INDEX.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`, `.agents/BACKLOG.adoc`,
+  `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc` synchronisés.
+* Ce rapport : `.agents/sessions/021-cnv-hyg-3-source-rollout.adoc`.
+
+== Bilan
+
+* Aucun bump, aucune publication, aucun tag, aucun train, zéro secret,
+  zéro Python.
+* Surface consommateur modifiée ? **non** (aucune source de production, aucune
+  ABI, aucun POM ; outillage de build interne uniquement).
+* CI : `test.yml` manuel à déclencher après push (`scope=all`), consigné au
+  rapport.
