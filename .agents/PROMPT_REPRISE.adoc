@@ -1,8 +1,15 @@
-= PROMPT_REPRISE — container-provision-gradle — Session 021 (close) → 022
-:session: 021
+= PROMPT_REPRISE — container-provision-gradle — Session 022 (close) → 023
+:session: 022
 :date: 2026-12-31
-:etat: ✅ S-021 — CNV-HYG-3 rollout : `education.cccp.build.hygiene` adoptée par substitution source (`includeBuild` conditionnel + checkout CI `.deps/conventions-gradle`), `CHANGELOG.md` racine, actions épinglées SHA ; gardes locales `verifyActionsPinned`/`verifyChangelogEntry`/`verifyEvals` VERTES ; aucun bump/publication/tag/train ; CI manuelle à déclencher
-:epic_actif: CNV-HYG-3 rollout (container-provision ✅ S-021 ; reste flow/bureau/workspace + autres boroughs) ; CP-1 / CP-1d (worker de traduction Colab) à reprendre
+:etat: ✅ S-022 — Rollout catalogue/BOM workspace 0.0.281 + settings plugin 0.0.62 (racine + `container-provision-plugin`) ; locks rafraîchis ; gardes `verifyWorkspaceBomPin` (expected 0.281), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; compiles VERTS ; CI verte
+:epic_actif: Rollout BOM 0.0.281 ✅ S-022 ; CNV-HYG-3 rollout ✅ S-021 ; CP-1 / CP-1d (worker de traduction Colab) à reprendre
+
+== Session 022 terminée — Rollout BOM 0.0.281 + settings plugin 0.0.62
+
+* `settings.gradle.kts` racine et `container-provision-plugin/settings.gradle.kts` : settings plugin `education.cccp.build.workspace` `0.0.61 → 0.0.62`, `catalogVersion` `0.0.279 → 0.0.281`.
+* `container-provision-plugin/gradle.lockfile` + `settings-gradle.lockfile` rafraîchis (`workspace-bom` `0.0.279 → 0.0.281`) ; `settings-gradle.lockfile` racine mis à jour ; `CHANGELOG.md` mis à jour.
+* Gardes `verifyWorkspaceBomPin` (`expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; `compileKotlin compileTestKotlin` VERTS ; CI `test.yml` verte.
+* Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**. Rapport `.agents/sessions/022-rollout-bom-0.0.281.adoc`.
 
 == Session 021 terminée — CNV-HYG-3 rollout (substitution source)
 

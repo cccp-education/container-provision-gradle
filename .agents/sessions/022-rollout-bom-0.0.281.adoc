@@ -1,0 +1,49 @@
+= Session 022 — Rollout catalogue/BOM workspace 0.0.281 + settings plugin 0.0.62 (container-provision-gradle)
+:date: 2026-12-31
+:session: 022
+:us: Rollout catalogue/BOM 0.0.281 + conventions workspace 0.0.62
+:borough: container-provision-gradle (KINSHASA)
+
+== Mission
+
+Re-pinner le catalogue/BOM workspace à `0.0.281` et le settings plugin
+`education.cccp.build.workspace` à `0.0.62` (racine et sous-build
+`container-provision-plugin`, gouvernance cohérente), rafraîchir les locks et
+vérifier les gardes statiques, sans bump de version du plugin, sans publication
+ni tag.
+
+== Livré
+
+* `settings.gradle.kts` racine et `container-provision-plugin/settings.gradle.kts` :
+  settings plugin `education.cccp.build.workspace` `0.0.61 → 0.0.62` ;
+  `catalogVersion` `0.0.279 → 0.0.281`.
+* `container-provision-plugin/gradle.lockfile` + `settings-gradle.lockfile`
+  rafraîchis (`workspace-bom` `0.0.279 → 0.0.281`) ; `settings-gradle.lockfile`
+  racine mis à jour.
+* `CHANGELOG.md` mis à jour (entrée rollout).
+* Commit `fb1ba4f`.
+
+== Vérifications (aucun test local)
+
+[cols="3,2", options="header"]
+|===
+| Garde / commande | Résultat
+| `verifyWorkspaceBomPin` | ✅ `expected '0.0.281'`
+| `verifyCentralPortalCentralized` | ✅ VERT
+| `verifyNoGuardDuplication` | ✅ VERT
+| `compileKotlin compileTestKotlin` | ✅ VERT
+| CI `test.yml` | ✅ verte
+|===
+
+== Gouvernance
+
+* Gouvernance racine autoritative `.agents/` (`PROMPT_REPRISE.adoc` S-022 → 023,
+  `INDEX.adoc`, `SESSIONS_HISTORY.adoc`, `BACKLOG.adoc`,
+  `archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`) synchronisée ; le sous-build
+  `container-provision-plugin/` n'a pas de `.agents` propre.
+* Ce rapport : `.agents/sessions/022-rollout-bom-0.0.281.adoc`.
+
+== Bilan
+
+* Aucun bump/publication/tag/train, zéro secret, zéro Python.
+* Surface consommateur modifiée ? **non**.

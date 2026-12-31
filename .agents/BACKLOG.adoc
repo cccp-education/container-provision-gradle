@@ -142,3 +142,8 @@
 * Livré : `includeBuild` conditionnel du source `conventions-gradle` (`.deps/conventions-gradle/conventions-plugin` CI, `../conventions-gradle/conventions-plugin` local) ; `id("education.cccp.build.hygiene")` + `hygieneConventions` (`actionsPinned.rootDir` racine dépôt, `changelog.file = "../CHANGELOG.md"`, `evals` défauts) ; `CHANGELOG.md` racine ; action composite `checkout-conventions-source` ; `test.yml` actions SHA-pinned + checkout conventions avant Gradle ; `.gitignore` `.deps/`.
 * Vérifs locales `--offline` : `compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT ; `verifyActionsPinned verifyChangelogEntry verifyEvals` VERT (`ACTIONS PIN OK: 2 file(s), 7 uses scanned, 0 warning(s)` ; `CHANGELOG OK` ; `EVALS OK`).
 * Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**. Rapport `.agents/sessions/021-cnv-hyg-3-source-rollout.adoc`.
+
+== ✅ Rollout catalogue/BOM `0.0.281` + settings plugin `0.0.62` (TERMINÉ session 022 — 2026-12-31)
+
+* `settings.gradle.kts` racine et `container-provision-plugin/settings.gradle.kts` : settings plugin `education.cccp.build.workspace` `0.0.61 → 0.0.62`, `catalogVersion` `0.0.279 → 0.0.281` ; locks rafraîchis (`workspace-bom` `0.0.281`) ; `CHANGELOG.md` mis à jour.
+* Gardes `verifyWorkspaceBomPin` (`expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; `compileKotlin compileTestKotlin` VERTS ; CI `test.yml` verte ; aucun bump/publication/tag/train ; surface consommateur **non**. Rapport `.agents/sessions/022-rollout-bom-0.0.281.adoc`.

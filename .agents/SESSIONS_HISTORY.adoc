@@ -15,6 +15,7 @@
 | 019 | 2026-12-30 | build | PINS-BOM-5 : `verifyWorkspaceBomPin` + re-pin 0.0.279 | 8/10 |
 | 020 | 2026-12-31 | build | PINS-BOM-5 (reste) : pin settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `help` + compiles sous-build VERTS ; commit `f8b43f7` | 8/10 |
 | 021 | 2026-12-31 | build | CNV-HYG-3 rollout : `education.cccp.build.hygiene` par substitution source (`includeBuild` conditionnel + checkout CI `.deps/conventions-gradle`), `CHANGELOG.md` racine, actions SHA-pinned ; gardes `verifyActionsPinned`/`verifyChangelogEntry`/`verifyEvals` VERTES ; aucun bump/publication/tag | 8/10 |
+| 022 | 2026-12-31 | build | Rollout catalogue/BOM workspace 0.281 + settings plugin 0.0.62 (racine + `container-provision-plugin`, locks rafraîchis, `CHANGELOG.md`, gardes `verifyWorkspaceBomPin`/`verifyCentralPortalCentralized`/`verifyNoGuardDuplication` VERTES) ; CI verte ; aucun bump/publication/tag | 8/10 |
 |===
 
 == Session 007 — JitPack mirror (CNV-16) — 2026-11-09

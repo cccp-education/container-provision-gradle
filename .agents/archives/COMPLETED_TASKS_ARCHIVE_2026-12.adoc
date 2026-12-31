@@ -50,3 +50,9 @@
 * `CHANGELOG.md` racine + `.github/actions/checkout-conventions-source/action.yml` ; `test.yml` actions SHA-pinned + checkout conventions avant Gradle ; `.gitignore` `.deps/`.
 * Gates locales `--offline` : `compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT ; `verifyActionsPinned verifyChangelogEntry verifyEvals` VERT (0 warning). Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**.
 * Rapport `.agents/sessions/021-cnv-hyg-3-source-rollout.adoc`.
+
+== Session 022 (2026-12-31) — Rollout BOM 0.0.281 + settings plugin 0.0.62
+
+* `settings.gradle.kts` racine et `container-provision-plugin/settings.gradle.kts` : settings plugin `education.cccp.build.workspace` `0.0.61 → 0.0.62`, `catalogVersion` `0.0.279 → 0.0.281` ; locks rafraîchis (`workspace-bom` `0.0.281`) ; `CHANGELOG.md` mis à jour.
+* Gardes `verifyWorkspaceBomPin` (`expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; `compileKotlin compileTestKotlin` VERTS ; CI `test.yml` verte.
+* Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**. Rapport `.agents/sessions/022-rollout-bom-0.0.281.adoc`.
