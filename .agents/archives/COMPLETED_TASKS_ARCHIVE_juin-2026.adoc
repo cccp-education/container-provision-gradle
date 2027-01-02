@@ -73,3 +73,7 @@
 
 * CP-1d : Déboguer pourquoi le notebook Colab ne push pas (secrets, Ollama, cellule en erreur)
 * Voir PROMPT_REPRISE.adoc pour procédure de relance détaillée
+
+== Session 023 — Renommage façade conventions components (2027-01-02)
+
+Plugin id `education.cccp.build.components.plugin`/`.components.library` dans `build.gradle.kts`, `CHANGELOG.md` aligné ; aucun bump/publication/tag ; rapport `.agents/sessions/023-components-facade-rename.adoc`.

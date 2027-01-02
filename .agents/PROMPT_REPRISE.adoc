@@ -1,62 +1,18 @@
-= PROMPT_REPRISE — container-provision-gradle — Session 022 (close) → 023
-:session: 022
-:date: 2026-12-31
-:etat: ✅ S-022 — Rollout catalogue/BOM workspace 0.0.281 + settings plugin 0.0.62 (racine + `container-provision-plugin`) ; locks rafraîchis ; gardes `verifyWorkspaceBomPin` (expected 0.281), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; compiles VERTS ; CI verte
-:epic_actif: Rollout BOM 0.0.281 ✅ S-022 ; CNV-HYG-3 rollout ✅ S-021 ; CP-1 / CP-1d (worker de traduction Colab) à reprendre
+= PROMPT_REPRISE — container-provision-gradle — Session 023 (close) → 24
+:session: 023
+:date: 2027-01-02
+:etat: ✅ S-023 — Renommage façade conventions `borough` → `components` : `education.cccp.build.components.plugin` / `.components.library` dans `build.gradle.kts` ; `CHANGELOG.md` aligné ; aucun bump/publication/tag ; surface artefact **non**
+:epic_actif: aucun
+:epic_suivant: instruction pilote
 
-== Session 022 terminée — Rollout BOM 0.0.281 + settings plugin 0.0.62
+== Session 023 — Renommage façade components (2027-01-02)
 
-* `settings.gradle.kts` racine et `container-provision-plugin/settings.gradle.kts` : settings plugin `education.cccp.build.workspace` `0.0.61 → 0.0.62`, `catalogVersion` `0.0.279 → 0.0.281`.
-* `container-provision-plugin/gradle.lockfile` + `settings-gradle.lockfile` rafraîchis (`workspace-bom` `0.0.279 → 0.0.281`) ; `settings-gradle.lockfile` racine mis à jour ; `CHANGELOG.md` mis à jour.
-* Gardes `verifyWorkspaceBomPin` (`expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; `compileKotlin compileTestKotlin` VERTS ; CI `test.yml` verte.
-* Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**. Rapport `.agents/sessions/022-rollout-bom-0.0.281.adoc`.
-
-== Session 021 terminée — CNV-HYG-3 rollout (substitution source)
-
-* `container-provision-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source `conventions-gradle` (`.deps/conventions-gradle/conventions-plugin`, `../.deps/conventions-gradle/conventions-plugin`, `../conventions-gradle/conventions-plugin`) ; `conventions-plugin` reste `0.0.61`, `catalogVersion` `0.0.279` inchangé.
-* `container-provision-plugin/build.gradle.kts` : `id("education.cccp.build.hygiene")` + `hygieneConventions` (`actionsPinned.rootDir` racine dépôt, `changelog.file = "../CHANGELOG.md"`, `evals` défauts) ; fix ktlint préexistant `ws.versions.workspace.bom.get()`.
-* `CHANGELOG.md` racine créé ; `.github/actions/checkout-conventions-source/action.yml` créé ; `.github/workflows/test.yml` actions épinglées SHA + checkout conventions avant Gradle ; `.gitignore` `.deps/`.
-* Gates locales `--offline` : `compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT ; `verifyActionsPinned verifyChangelogEntry verifyEvals` VERT (`ACTIONS PIN OK: 2 file(s), 7 uses scanned, 0 warning(s)` ; `CHANGELOG OK` ; `EVALS OK`).
-* Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**. Rapport `.agents/sessions/021-cnv-hyg-3-source-rollout.adoc`.
-
-== Session 020 terminée — PINS-BOM-5 (reste) : settings plugin 0.0.61
-
-* `settings.gradle.kts` racine : `education.cccp.build.workspace` `0.0.57 → 0.0.61`
-  (dépôt public aligné sur la version publiée ; sous-build
-  `container-provision-plugin` déjà `0.0.61`, `catalogVersion`/locks inchangés).
-* Preuves locales `--offline` : `help` racine ✅ ; `help` + `compileKotlin`
-  `compileTestKotlin` sous-build ✅ ; `compileKotlin` non enregistrée à la
-  racine (build racine sans plugin Kotlin).
-* Commit `f8b43f7` ; aucun bump/publication/tag/train ; aucun test local.
-* Rapport `.agents/sessions/020-pins-bom-5-settings-0.0.61.adoc`.
-
-== Antérieur — Session 019 (2026-12-30) — PINS-BOM-5 : verifyWorkspaceBomPin + re-pin 0.0.279
-
-* `catalogVersion` → `0.0.279`, `WorkspaceCatalogCoordinates.workspaceBomNotation`,
-  `verifyWorkspaceBomPin` `WORKSPACE BOM PIN OK: expected '0.0.279'`, locks
-  rafraîchis, compiles VERTS.
-* Rapport `.agents/sessions/019-pins-bom-5-rollout.adoc`.
-
-== Antérieur — Session 018 — CNV-25 : Central Portal (nmcp) centralized
-
-* `nmcp.settings` local + `globalProps`/`nmcpSettings` retirés ; settings plugin
-  `0.0.57 → 0.0.61` ; lock `workspace-bom:0.0.278` (test) ; gates locales +
-  `verifyCentralPortalCentralized` (0 finding) VERTS.
-* Rapport `.agents/sessions/018-nmcp-centralized-rollout.adoc`.
-
-== Prochaine mission (session 021) — CP-1 / CP-1d
-
-Reprise du worker de traduction (`provisionColabTranslation`) : pipeline
-Gradle→Playwright→Chromium→Colab, blocage push notebook/secrets, traduction
-langue par langue via pool Ollama `11437-11465` (`gemma4:31b-cloud`), vérifier
-rendu. Voir le cadrage/rapport CP-1/CP-1d.
+* `build.gradle.kts` : `education.cccp.build.components.plugin` / `.components.library` (ex-`borough.*`), commentaires alignés.
+* `CHANGELOG.md` : référence plugin id alignée.
+* Aucun code métier ni test modifié ; aucun test local ; aucun bump/publication/tag ; surface artefact **non**.
+* Rapport `.agents/sessions/023-components-facade-rename.adoc`.
 
 == Rappels
 
-- GroupId `education.cccp`, plugin id `education.cccp.container-provision`
-- Architecture article 0124 : plugin indépendant + racine consommateur
-- Publication : canal **dual** `-Pchannel` (défaut `central`) ; un tag = un commit
-- Baby-step TDD : RED → GREEN → REFACTOR (unit → functional → cucumber)
-- English only : code, Gherkin, commentaires
-- Local = Build, Tests = CI ; zéro secret commité ; pas de bump/release sans
-  décision pilote explicite
+- Local = Build, Tests = CI ; zéro secret.
+- GBL-022 D22.7 : aucune publication/bump/tag sans instruction pilote.
